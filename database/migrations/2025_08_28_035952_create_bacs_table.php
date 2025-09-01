@@ -17,10 +17,8 @@ return new class extends Migration
             $table->string('series')->unique();
             $table->string('title');
             $table->text('details')->nullable();
-            $table->integer('bac_supplier_id')->nullable();
-            $table->foreignId('bac_supplier_id')->nullable()->constrained('bac_suppliers')->onDelete('set null');
-            $table->integer('user_id')->nullable();
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->unsignedBigInteger('bac_supplier_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->timestamps();
         });
     }

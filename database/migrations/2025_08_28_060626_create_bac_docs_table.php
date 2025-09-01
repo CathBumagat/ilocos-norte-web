@@ -13,14 +13,12 @@ return new class extends Migration
     {
         Schema::create('bac_docs', function (Blueprint $table) {
             $table->id();
-            $table->integer('bac_id')->nullable();
-            $table->foreignId('bac_id')->nullable()->constrained('bacs')->onDelete('set null');
+            $table->unsignedBigInteger('bac_id')->nullable();
             $table->string('type');
             $table->date('date_added');
             $table->string('drive_link');
             $table->text('content')->nullable();
-            $table->integer('user_id')->nullable();
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->timestamps();
         });
     }
