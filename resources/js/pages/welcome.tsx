@@ -1,168 +1,25 @@
-import { Dialog, DialogPanel } from '@headlessui/react';
-import { Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Gavel, Speech, SquareUserRound } from 'lucide-react';
+
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
 import Card from '@/components/landing/card';
 import 'swiper/css';
-import 'swiper/css/navigation';
-import { Navigation } from 'swiper/modules';
+import 'swiper/css/pagination';
+import { Pagination } from 'swiper/modules';
 
-const navigation = [
-    { name: 'Goverment', href: '#' },
-    { name: 'Services', href: '#' },
-    { name: 'Transparency', href: '#' },
-    { name: 'News', href: '#' },
-    { name: 'Contact', href: '#' },
-];
+import ButtonCard from '@/components/landing/button-card';
+import Header from '@/components/landing/header';
 
-const municipalities = [
-    'Adams',
-    'Bacarra',
-    'Badoc',
-    'Bangui',
-    'Banna',
-    'Batac',
-    'Burgos',
-    'Carasi',
-    'Currimao',
-    'Dingras',
-    'Dumalneg',
-    'Laoag City',
-    'Marcos',
-    'Nueva Era',
-    'Pagudpud',
-    'Paoay',
-    'Pasuquin',
-    'Piddig',
-    'Pinili',
-    'San Nicolas',
-    'Sarrat',
-    'Solsona',
-    'Vintar',
-];
+import Button from '@/components/landing/button';
+import { municipalities } from '@/data/municipalities';
+import { services } from '@/data/services';
 
-const services = [
-    {
-        name: 'Scholarship',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Supporting Ilocano students through financial assistance for their education.',
-    },
-    {
-        name: 'Job Opportunity',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Connecting Ilocanos to career opportunities and employment support.',
-    },
-    { name: 'Agri ka Dito', href: '#', imageSrc: 'https://picsum.photos/200/300', description: 'Strengthening agriculture to sustain communities.' },
-    {
-        name: 'Medical Services',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Ensuring quality medical programs and services for every Ilocano.',
-    },
-    {
-        name: 'Economic Development',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Promoting economic growth and development for Ilocano communities.',
-    },
-    {
-        name: 'Culture and Arts',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Preserving and promoting Ilocano culture and arts for generations to come.',
-    },
-    {
-        name: 'Social Services',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Providing essential social services and support for Ilocano communities.',
-    },
-];
 export default function HomePage() {
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20); // trigger blur after 20px
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
     return (
         <>
-            <header id="header" className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${scrolled ? 'bg-[#033384]' : 'bg-transparent'}`}>
-                <nav aria-label="Global" className="mx-auto w-full max-w-7xl p-2.5 lg:px-2.5">
-                    <div className="flex items-center justify-between">
-                        <div className="flex lg:flex-1">
-                            <a href="#" className="">
-                                <span className="sr-only"></span>
-                                <div className="flex space-x-2">
-                                    <img alt="" src="/images/logos/ilocosnorte.png" className="h-11 w-auto" />
-                                    <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-11 w-auto" />
-                                </div>
-                            </a>
-                        </div>
-                        <div className="flex lg:hidden">
-                            <button
-                                type="button"
-                                onClick={() => setMobileMenuOpen(true)}
-                                className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-200"
-                            >
-                                <span className="sr-only">Open main menu</span>
-
-                                <Menu />
-                            </button>
-                        </div>
-                        <div className="hidden lg:flex lg:gap-x-8">
-                            {navigation.map((item) => (
-                                <a key={item.name} href={item.href} className="text-sm/6 font-semibold text-white">
-                                    {item.name}
-                                </a>
-                            ))}
-                        </div>
-                    </div>
-                </nav>
-                <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="lg:hidden">
-                    <div className="fixed inset-0 z-50" />
-                    <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
-                        <div className="flex items-center justify-between">
-                            <a href="#" className="-m-1.5 p-1.5">
-                                <span className="sr-only">Ilocos Norte</span>
-                                <div className="align-items-center flex gap-3">
-                                    <img alt="" src="/images/logos/ilocosnorte.png" className="h-12 w-auto" />
-                                    <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-12 w-auto" />
-                                </div>
-                            </a>
-                            <button type="button" onClick={() => setMobileMenuOpen(false)} className="-m-2.5 rounded-md p-2.5 text-gray-900">
-                                <span className="sr-only">Close menu</span>
-                                <X />
-                            </button>
-                        </div>
-                        <div className="mt-6 flow-root">
-                            <div className="-my-6 divide-y divide-white/10">
-                                <div className="space-y-2 py-6">
-                                    {navigation.map((item) => (
-                                        <a
-                                            key={item.name}
-                                            href={item.href}
-                                            className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-800 hover:bg-gray-200"
-                                        >
-                                            {item.name}
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </DialogPanel>
-                </Dialog>
-            </header>
+            <Header />
             <main>
                 <section
                     id="hero"
@@ -192,7 +49,7 @@ export default function HomePage() {
                 </section>
 
                 <section className="bg-white py-10 md:py-15" id="services">
-                    <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:pb-10">
+                    <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
                         <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">GOVERNMENT SERVICES</h2>
                         <p className="font-roboto text-sm text-[#62718D]">
                             Ilocos Norte offers accessible services that empower people and strengthen communities.
@@ -221,7 +78,7 @@ export default function HomePage() {
                                     spaceBetween: 15,
                                 },
                                 1024: {
-                                    slidesPerView: 5.5,
+                                    slidesPerView: 5,
                                     spaceBetween: 15,
                                 },
                             }}
@@ -236,26 +93,31 @@ export default function HomePage() {
                 </section>
                 <section id="vision-mission" className="">
                     <Swiper
-                        navigation={true}
-                        modules={[Navigation]}
-                        className="mySwiper h-auto" // fixed height for the whole swiper
+                        pagination={true}
+                        modules={[Pagination]}
+                        className="mySwiper h-[500px] lg:h-[400px]" // fixed height for the whole swiper
                     >
                         <SwiperSlide className="h-full">
-                            <div className="h-full bg-[linear-gradient(rgba(36,68,120,0.9),rgba(36,68,120,0.9)),url('/images/carousel/image-1.jpg')] bg-cover bg-center">
+                            <div className="h-full bg-[linear-gradient(rgba(3,51,132,0.9),rgba(3,51,132,0.9)),url('/images/carousel/image-1.jpg')] bg-cover bg-center">
                                 <div className="mx-auto h-full max-w-7xl">
-                                    <div className="grid h-full items-center justify-center gap-6 p-10 md:grid-cols-2">
-                                        <div className="order-1 flex justify-center md:order-2 md:justify-end">
-                                            <img src="/images/logos/ilocosnorte.png" alt="Ilocos Norte Logo" className="h-25 md:h-60 lg:h-90" />
+                                    <div className="grid h-full items-center justify-center gap-0 p-6 sm:p-10 md:grid-cols-2 lg:gap-8 lg:p-0">
+                                        <div className="order-2 flex justify-center md:order-1">
+                                            <img
+                                                src="/images/logos/ilocosnorte.png"
+                                                alt="Ilocos Norte Logo"
+                                                className="h-25 object-contain sm:h-32 md:h-48 lg:h-65"
+                                            />
                                         </div>
 
-                                        <div className="order-2 text-center md:order-1 md:text-left">
-                                            <h2 className="mb-4 font-roboto-slab text-5xl font-bold">Mission</h2>
-                                            <p className="mb-10 font-roboto">
+                                        <div className="order-1 text-center md:order-2 md:text-left">
+                                            <h2 className="mb-4 font-roboto-slab text-3xl font-bold text-white sm:text-4xl md:text-5xl">Mission</h2>
+                                            <p className="mb-8 font-roboto text-xs leading-relaxed text-white sm:text-sm md:text-base lg:text-lg">
                                                 Our mission is to empower communities by fostering sustainable growth, innovation, and inclusivity,
                                                 ensuring opportunities for everyone to thrive.
                                             </p>
-                                            <h2 className="mb-4 font-roboto-slab text-5xl font-bold">Vision</h2>
-                                            <p className="mb-10 font-roboto">
+
+                                            <h2 className="mb-4 font-roboto-slab text-3xl font-bold text-white sm:text-4xl md:text-5xl">Vision</h2>
+                                            <p className="font-roboto text-xs leading-relaxed text-white sm:text-sm md:text-base lg:text-lg">
                                                 Our vision is to build a future where progress and collaboration create lasting impact, transforming
                                                 lives and shaping a better tomorrow.
                                             </p>
@@ -266,24 +128,29 @@ export default function HomePage() {
                         </SwiperSlide>
 
                         <SwiperSlide className="h-full">
-                            <div className="h-full bg-[linear-gradient(rgba(36,68,120,0.9),rgba(36,68,120,0.9)),url('/images/carousel/image-1.jpg')] bg-cover bg-center">
+                            <div className="h-full bg-[linear-gradient(rgba(3,51,132,0.9),rgba(3,51,132,0.9)),url('/images/carousel/image-2.jpg')] bg-cover bg-center">
                                 <div className="mx-auto h-full max-w-7xl">
-                                    <div className="grid h-full items-center justify-center gap-6 p-10 md:grid-cols-2">
-                                        <div className="order-1 flex justify-center md:order-2 md:justify-end">
-                                            <img src="/images/logos/ilocosnorte.png" alt="Ilocos Norte Logo" className="h-25 md:h-60 lg:h-90" />
+                                    <div className="grid h-full p-6 sm:p-10">
+                                        <div className="text-center">
+                                            <h2 className="mb-5 font-roboto-slab text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+                                                Announcement
+                                            </h2>
                                         </div>
 
-                                        <div className="order-2 text-center md:order-1 md:text-left">
-                                            <h2 className="mb-4 font-roboto-slab text-5xl font-bold">Mission</h2>
-                                            <p className="mb-10 font-roboto">
-                                                Our mission is to empower communities by fostering sustainable growth, innovation, and inclusivity,
-                                                ensuring opportunities for everyone to thrive.
-                                            </p>
-                                            <h2 className="mb-4 font-roboto-slab text-5xl font-bold">Vision</h2>
-                                            <p className="mb-10 font-roboto">
-                                                Our vision is to build a future where progress and collaboration create lasting impact, transforming
-                                                lives and shaping a better tomorrow.
-                                            </p>
+                                        <p className="mb-10 text-justify font-roboto text-xs leading-relaxed text-white sm:text-sm md:text-base lg:text-lg">
+                                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut sapiente hic veritatis ad quod pariatur
+                                            tenetur itaque aspernatur voluptatem. Necessitatibus deserunt at molestias commodi nostrum fugit cum, sed
+                                            quae dolorum. Aliquid temporibus officia qui, iste nulla ratione saepe illum cumque inventore nobis
+                                            repudiandae ad dolore minus atque numquam, amet, explicabo error. Magni itaque id voluptas excepturi
+                                            quisquam explicabo eum nam. saepe repellat.
+                                        </p>
+
+                                        <div className="flex justify-center">
+                                            <img
+                                                src="/images/carousel/capitol.png"
+                                                alt="Capitol Logo"
+                                                className="h-16 object-contain sm:h-20 md:h-28 lg:h-32"
+                                            />
                                         </div>
                                     </div>
                                 </div>
@@ -291,8 +158,76 @@ export default function HomePage() {
                         </SwiperSlide>
                     </Swiper>
                 </section>
-                <section id="governor">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias numquam ea pariatur rem, architecto doloribus ipsum ducimus tempore voluptatem laboriosam quis id quibusdam quod inventore! Earum molestias cupiditate recusandae suscipit.
+                <section id="governor" className="bg-white pt-10 pb-10 md:pt-15 md:pb-0">
+                    <div className="mx-auto w-full max-w-7xl px-5 lg:px-0">
+                        <div className="flex flex-col md:flex-row">
+                            <div className="order-2 flex flex-col md:order-1">
+                                <h2 className="mb-5 font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">
+                                    PROVINCIAL GOVERNMENT
+                                </h2>
+                                <div className="space-y-4">
+                                    <ButtonCard title="GOVERNOR" link="/governor">
+                                        <SquareUserRound />
+                                    </ButtonCard>
+                                    <ButtonCard title="EXECUTIVE ORDERS" link="/governor">
+                                        <Gavel />
+                                    </ButtonCard>
+                                    <ButtonCard title="SPEECHES" link="/speech">
+                                        <Speech />
+                                    </ButtonCard>
+                                </div>
+
+                                <div className="mt-auto mb-10 hidden md:block">
+                                    <h3 className="font-roboto-slab text-4xl font-bold text-[#033384] sm:text-3xl md:text-4xl">
+                                        Hon. Cecilia Araneta Marcos
+                                    </h3>
+                                    <p className="font-roboto-slab text-xs leading-relaxed text-gray-700 sm:text-sm md:text-base lg:text-xl">
+                                        Provincial Governor
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="order-1 flex flex-col items-center md:order-2">
+                                {/* Images container */}
+                                <div className="relative flex items-center justify-center">
+                                    <img
+                                        src="/images/logos/ilocosnorte.png"
+                                        alt="Ilocos Norte"
+                                        className="absolute inset-0 m-auto size-80 object-contain opacity-5 md:size-150"
+                                    />
+
+                                    <img
+                                        src="/images/governor/cecilia-araneta-marcos.png"
+                                        alt="Cecilia Araneta Marcos"
+                                        className="relative z-5 size-80 object-cover md:size-150"
+                                    />
+                                </div>
+
+                                <div className="mt-6 mb-10 text-center md:hidden">
+                                    <h3 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-3xl md:text-4xl">
+                                        Hon. Cecilia Araneta Marcos
+                                    </h3>
+                                    <p className="font-roboto-slab text-base leading-relaxed text-gray-700 sm:text-sm md:text-base lg:text-xl">
+                                        Provincial Governor
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section
+                    id="about"
+                    className="bg-no-repeat] bg-[linear-gradient(rgba(255,255,255,0.9),rgba(255,255,255,0.9)),url('/images/misc/abele.jpg')] bg-cover bg-center"
+                >
+                    <div className=":py-10 mx-auto w-full max-w-7xl px-5 py-5 lg:px-0">
+                        <div className="grid grid-cols-1 gap-2 md:auto-cols-fr md:grid-flow-col">
+                            <Button title="SP MEMBERS" link="/sp-members" />
+                            <Button title="RESOLUTIONS" link="/resolutions" />
+                            <Button title="ORDINANCES" link="/ordinances" />
+                            <Button title="DEPARTMENTS AND OFFICES" link="/departments" />
+                            <Button title="CITIES AND MUNICIPALITIES" link="/cities-municipalities" />
+                        </div>
+                    </div>
                 </section>
             </main>
         </>
