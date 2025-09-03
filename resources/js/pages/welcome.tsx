@@ -13,8 +13,12 @@ import ButtonCard from '@/components/landing/button-card';
 import Header from '@/components/landing/header';
 
 import Button from '@/components/landing/button';
+import { CardNews } from '@/components/landing/card-news';
+import { TransparencyLink } from '@/components/landing/transparency-link';
 import { municipalities } from '@/data/municipalities';
+import { news } from '@/data/news';
 import { services } from '@/data/services';
+import { bids, financial } from '@/data/transparency';
 
 export default function HomePage() {
     return (
@@ -51,7 +55,7 @@ export default function HomePage() {
                 <section className="bg-white py-10 md:py-15" id="services">
                     <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
                         <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">GOVERNMENT SERVICES</h2>
-                        <p className="font-roboto text-sm text-[#62718D]">
+                        <p className="font-roboto text-sm text-gray-500">
                             Ilocos Norte offers accessible services that empower people and strengthen communities.
                         </p>
                     </div>
@@ -101,7 +105,7 @@ export default function HomePage() {
                             <div className="h-full bg-[linear-gradient(rgba(3,51,132,0.9),rgba(3,51,132,0.9)),url('/images/carousel/image-1.jpg')] bg-cover bg-center">
                                 <div className="mx-auto h-full max-w-7xl">
                                     <div className="grid h-full items-center justify-center gap-0 p-6 sm:p-10 md:grid-cols-2 lg:gap-8 lg:p-0">
-                                        <div className="order-2 flex justify-center md:order-1">
+                                        <div className="order-1 flex justify-center md:order-2">
                                             <img
                                                 src="/images/logos/ilocosnorte.png"
                                                 alt="Ilocos Norte Logo"
@@ -109,7 +113,7 @@ export default function HomePage() {
                                             />
                                         </div>
 
-                                        <div className="order-1 text-center md:order-2 md:text-left">
+                                        <div className="order-2 text-center md:order-1 md:text-left">
                                             <h2 className="mb-4 font-roboto-slab text-3xl font-bold text-white sm:text-4xl md:text-5xl">Mission</h2>
                                             <p className="mb-8 font-roboto text-xs leading-relaxed text-white sm:text-sm md:text-base lg:text-lg">
                                                 Our mission is to empower communities by fostering sustainable growth, innovation, and inclusivity,
@@ -217,10 +221,10 @@ export default function HomePage() {
                 </section>
                 <section
                     id="about"
-                    className="bg-no-repeat] bg-[linear-gradient(rgba(255,255,255,0.9),rgba(255,255,255,0.9)),url('/images/misc/abele.jpg')] bg-cover bg-center"
+                    className="bg-[linear-gradient(rgba(255,255,255,0.9),rgba(255,255,255,0.9)),url('/images/misc/abele.jpg')] bg-cover bg-center bg-no-repeat"
                 >
-                    <div className=":py-10 mx-auto w-full max-w-7xl px-5 py-5 lg:px-0">
-                        <div className="grid grid-cols-1 gap-2 md:auto-cols-fr md:grid-flow-col">
+                    <div className="mx-auto w-full max-w-7xl px-5 py-5 lg:px-0">
+                        <div className="flex flex-col gap-2 md:flex-row">
                             <Button title="SP MEMBERS" link="/sp-members" />
                             <Button title="RESOLUTIONS" link="/resolutions" />
                             <Button title="ORDINANCES" link="/ordinances" />
@@ -229,7 +233,242 @@ export default function HomePage() {
                         </div>
                     </div>
                 </section>
+                <section id="transparency" className="bg-[#F0F0F0] pt-10 pb-10 md:pt-15 md:pb-0">
+                    <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
+                        <div className="mb-10 flex items-center gap-x-2">
+                            <div className="flex-shrink-0">
+                                <img src="/images/logos/transparency-seal.png" alt="Transparency Seal" className="h-auto w-15 max-w-full md:w-18" />
+                            </div>
+                            <div>
+                                <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">TRANSPARENCY</h2>
+                                <p className="font-roboto text-sm text-gray-500">Quick access to important government reports and resources.</p>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
+                            <div className="flex flex-col bg-white p-7">
+                                <h2 className="mb-5 font-roboto-slab text-2xl font-bold text-[#033384]">BIDS AND AWARDS</h2>
+                                <div className="flex-1 space-y-4">
+                                    {bids.map((item, index) => (
+                                        <TransparencyLink key={index} transparency={item} type="bid" />
+                                    ))}
+                                </div>
+                                <div className="mt-8 text-center">
+                                    <a href="#" className="font-roboto-slab text-base font-bold text-[#033384] underline">
+                                        More Bids and Awards
+                                    </a>
+                                </div>
+                            </div>
+                            <div className="flex flex-col bg-white p-7">
+                                <h2 className="mb-5 font-roboto-slab text-2xl font-bold text-[#033384]">FINANCIAL REPORTS</h2>
+                                <div className="flex-1 space-y-4">
+                                    {financial.map((item, index) => (
+                                        <TransparencyLink key={index} transparency={item} type="financial" />
+                                    ))}
+                                </div>
+                                <div className="mt-8 text-center">
+                                    <a href="#" className="font-roboto-slab text-base font-bold text-[#033384] underline">
+                                        More Reports
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="py-15 text-center">
+                            <Button title="EXPLORE ALL" link="#" />
+                        </div>
+                    </div>
+                </section>
+                <section id="about" className="bg-[#033384] py-10 md:py-15">
+                    <div className="mx-auto w-full max-w-7xl px-5 lg:px-0">
+                        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                            <div className="">
+                                <h2 className="font-roboto-slab text-2xl font-bold text-white sm:text-2xl md:text-4xl">EXTERNAL LINKS</h2>
+                                <p className="font-roboto text-sm text-gray-300">
+                                    Access our other official websites and affiliated portals for more services, updates, and information.
+                                </p>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-4">
+                                <a href="https://ilocosnorte.ph" target="_blank">
+                                    <img src="/images/logos/ilocos-norte-im-in.png" alt="ILOCOS NORTE IM IN" className="h-16 w-auto" />
+                                </a>
+                                <a href="https://workinilocosnorte.ph" target="_blank">
+                                    <img src="/images/logos/ilocos-norte-work-in.webp" alt="ILOCOS NORTE WORK IN" className="h-14 w-auto" />
+                                </a>
+                                <a href="https://invest.ilocosnorte.gov.ph" target="_blank">
+                                    <img src="/images/logos/ilocos-norte-invest.webp" alt="ILOCOS NORTE INVEST" className="h-14 w-auto" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="news" className="bg-[#F0F0F0] pt-10 pb-10 md:pt-15 md:pb-0">
+                    <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
+                        <div className="mb-10">
+                            <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">NEWS ON THE GO</h2>
+                            <p className="font-roboto text-sm text-gray-500">
+                                Get the latest updates and headlines from Ilocos Norte, anytime and anywhere.
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-5">
+                            {news.map((item, index) => (
+                                <CardNews news={item} key={index} />
+                            ))}
+                        </div>
+                        <div className="py-15 text-center">
+                            <Button title="VIEW MORE" link="#" />
+                        </div>
+                    </div>
+                </section>
             </main>
+            <footer className="bg-white py-10 md:py-15">
+                <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
+                    <div className="grid  grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <h3 className="font-roboto text-2xl font-bold text-[#033384]">CONNECT</h3>
+                            <p className="font-roboto text-sm text-gray-500">Follow us on social media</p>
+                            <div className="flex flex-row items-center gap-3">
+                                <a href="#">
+                                    <img src="/images/logos/facebook.webp" alt="Facebook" className="h-8 w-auto" />
+                                </a>
+                                <a href="#">
+                                    <img src="/images/logos/twitter.webp" alt="Twitter" className="h-8 w-auto" />
+                                </a>
+                                <a href="#">
+                                    <img src="/images/logos/instagram.webp" alt="Instagram" className="h-8 w-auto" />
+                                </a>
+                            </div>
+                            <p className="mb-3 font-roboto text-sm/4 text-gray-500">
+                                Ilocos Norte Provincial Capitol Rizal St., Laoag City, Philippines 2900
+                            </p>
+                            <p className="font-roboto text-sm/4 text-gray-500">+63 (77) 772-1212 loc 131 (077) 772 1211</p>
+                        </div>
+                        <div>
+                            <h3 className="mb-3 font-roboto text-2xl font-bold text-[#033384]">QUICK LINKS</h3>
+                            <div className="space-y-2.5">
+                                <a href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    About the Governor
+                                </a>
+                                <a href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Cities and Municipalities
+                                </a>
+                                <a href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Scholarships
+                                </a>
+
+                                <a href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Job Opportunity
+                                </a>
+
+                                <a href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Downloadable Forms
+                                </a>
+
+                                <a href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    News
+                                </a>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 className="mb-3 font-roboto text-2xl font-bold text-[#033384]">EMERGENCY HOTLINES</h3>
+                            <div className="space-y-2.5">
+                                <div>
+                                    <p className="font-roboto text-sm text-gray-500 ">Provincial Incidence Response Management</p>
+                                    <a href="tel:+911" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                        911
+                                    </a>
+                                    <a href="tel:+0918 957 6979" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                        0918 957 6979
+                                    </a>
+                                </div>
+                                <div>
+                                    <p className="font-roboto text-sm text-gray-500 ">Provincial Resiliency Office</p>
+                                    <a
+                                        href="mailto:resiliency.office_ilocosnorte@yahoo.com"
+                                        className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                    >
+                                        resiliency.office_ilocosnorte@yahoo.com
+                                    </a>
+                                    <a href="tel:+0963 859 9555" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                        0963 859 9555
+                                    </a>
+                                </div>
+                                <div>
+                                    <p className="font-roboto text-sm text-gray-500">Ilocos Norte Police Provincial Office</p>
+
+                                    <a href="tel:+0917 651 8047" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                        0917 651 8047
+                                    </a>
+                                    <a href="tel:+0998 598 5019" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                        0998 598 5019
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 className="mb-2 font-roboto text-2xl font-bold text-[#033384]">GOVERNMENT LINKS</h3>
+                            <div className="space-y-2.5">
+                                <a
+                                    href="https://www.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Official Government Portal
+                                </a>
+                                <a
+                                    href="https://psa.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Philippine Statistics Authority
+                                </a>
+                                <a
+                                    href="https://dfa.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Department of Foreign Affairs
+                                </a>
+                                <a
+                                    href="https://doh.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Department of Health
+                                </a>
+                                <a
+                                    href="https://sc.judiciary.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Supreme Court of the Philippines
+                                </a>
+                                <a
+                                    href="https://www.deped.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Department of Education
+                                </a>
+                                <a
+                                    href="https://pnp.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Philippine National Police
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
         </>
     );
 }
