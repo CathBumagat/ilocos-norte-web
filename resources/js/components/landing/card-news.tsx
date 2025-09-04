@@ -1,3 +1,5 @@
+import { Link } from "@inertiajs/react";
+
 type CardNewsProp = {
     imageSrc: string;
     category: string;
@@ -12,19 +14,17 @@ export const CardNews = ({ news }: { news: CardNewsProp }) => {
             <div className="mb-2">
                 <img src={news.imageSrc} alt="" className="h-32 w-full rounded-[6px] object-cover" />
             </div>
-            <div className="mb-5">
+            <div className="mb-5 space-y-1.5">
                 <h4 className="font-bebas-neue text-base text-[#033384]">{news.category}</h4>
-                <h3 className="font-bebas-neue text-lg text-gray-950">{news.title}</h3>
-                <p className="font-roboto text-sm text-gray-500">
-                    {news.description}
-                </p>
+                <h3 className="font-bebas-neue text-lg/5 text-gray-950">{news.title}</h3>
+                <p className="font-roboto text-sm text-gray-500">{news.description}</p>
             </div>
 
             <div className="mt-auto flex flex-row items-center justify-between">
                 <p className="mb-1 font-bebas-neue text-base text-[#033384]">{news.date}</p>
-                <a href="#" className="mb-1 font-bebas-neue text-base text-[#033384] hover:underline">
+                <Link href="#" className="mb-1 font-bebas-neue text-base text-[#033384] hover:underline">
                     READ MORE
-                </a>
+                </Link>
             </div>
         </div>
     );

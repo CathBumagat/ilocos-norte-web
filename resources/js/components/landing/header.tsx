@@ -22,7 +22,7 @@ export default function Header() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
     return (
-        <header id="header" className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${scrolled ? 'bg-[#033384]' : 'bg-transparent'}`}>
+        <header id="header" className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${scrolled ? 'bg-[#033384] shadow-md' : 'bg-transparent'}`}>
             <nav aria-label="Global" className="mx-auto w-full max-w-7xl px-4 py-2 lg:px-0">
                 <div className="flex items-center justify-between">
                     <div className="flex lg:flex-1">
@@ -47,7 +47,7 @@ export default function Header() {
                     </div>
                     <div className="hidden lg:flex lg:gap-x-8">
                         {navigation.map((item) => (
-                            <a key={item.name} href={item.href} className="text-sm/6 font-semibold text-white">
+                            <a key={item.name} href={item.href} className="text-sm/6 font-semibold text-white hover:text-blue-500">
                                 {item.name}
                             </a>
                         ))}
