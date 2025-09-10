@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('classification')->nullable();
             $table->string('type')->nullable();
-            $table->string('client')->nullable();
+            $table->text('client')->nullable();
             $table->timestamps();
         });
     }
