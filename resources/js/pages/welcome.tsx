@@ -329,7 +329,7 @@ export default function HomePage() {
                                     </a>
                                 </div>
                                   <div className="group relative">
-                                    <a href="#" target="_blank">
+                                    <a href="https://sumbong-in.ilocosnorte.ph" target="_blank">
                                         <img
                                             src="https://picsum.photos/seed/picsum/200/300"
                                             alt="ILOCOS NORTE INVEST"

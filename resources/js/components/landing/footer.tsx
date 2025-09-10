@@ -3,19 +3,26 @@ import { Link } from '@inertiajs/react';
 export default function Footer() {
     return (
         <footer className="relative bg-white py-10 md:py-15">
-            <img src="/images/misc/capitol-grey.png" alt="Capitol" className="absolute right-0 bottom-0 left-0 mx-auto h-18 md:h-26 z-0" />
-            <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10 relative z-5">
+            <img src="/images/misc/capitol-grey.png" alt="Capitol" className="absolute right-0 bottom-0 left-0 z-0 mx-auto h-18 md:h-26" />
+            <div className="relative z-5 mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                     <div>
                         <h3 className="font-roboto text-2xl font-bold text-[#033384]">CONNECT</h3>
                         <p className="font-roboto text-sm text-gray-500">Follow us on social media</p>
                         <div className="mb-3 flex flex-row items-center gap-3">
-                          {/* Facebook */}
+                            {/* Facebook */}
                             <a href="https://www.facebook.com/IlocosNorteOfficial">
                                 <svg className="fill-[#033384]" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 32 32">
                                     <path d="M16,2c-7.732,0-14,6.268-14,14,0,6.566,4.52,12.075,10.618,13.588v-9.31h-2.887v-4.278h2.887v-1.843c0-4.765,2.156-6.974,6.835-6.974,.887,0,2.417,.174,3.043,.348v3.878c-.33-.035-.904-.052-1.617-.052-2.296,0-3.183,.87-3.183,3.13v1.513h4.573l-.786,4.278h-3.787v9.619c6.932-.837,12.304-6.74,12.304-13.897,0-7.732-6.268-14-14-14Z"></path>
                                 </svg>
                             </a>
+                            {/* Messenger */}
+                            <a href="https://www.messenger.com/t/103657673055582">
+                                <svg className="fill-[#033384]" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 32 32">
+                                    <path d="M16,2C8.113,2,2,7.777,2,15.58c0,4.082,1.673,7.608,4.397,10.044,.229,.205,.367,.491,.376,.798l.076,2.49c.024,.794,.845,1.311,1.572,.99l2.779-1.227c.236-.104,.5-.123,.748-.055,1.277,.351,2.636,.538,4.053,.538,7.887,0,14-5.777,14-13.58S23.887,2,16,2Zm8.407,10.449l-4.113,6.525c-.654,1.038-2.055,1.296-3.037,.56l-3.271-2.453c-.3-.225-.713-.224-1.012,.003l-4.418,3.353c-.59,.447-1.359-.258-.965-.884l4.113-6.525c.654-1.038,2.055-1.296,3.037-.56l3.271,2.453c.3,.225,.713,.224,1.012-.003l4.417-3.353c.59-.447,1.359,.258,.965,.884Z"></path>
+                                </svg>
+                            </a>
+
                             {/* Instagram */}
                             <a href="https://www.instagram.com/officialilocosnorte">
                                 <svg className="fill-[#033384]" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
@@ -65,34 +72,19 @@ export default function Footer() {
                         <div className="space-y-2.5">
                             <div>
                                 <p className="font-roboto text-sm text-gray-500">Provincial Incidence Response Management</p>
-                                <a href="tel:+911" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                    911
-                                </a>
-                                <a href="tel:+0918 957 6979" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                    0918 957 6979
-                                </a>
+                                <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">911</p>
+                                <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">0918 957 6979</p>
                             </div>
                             <div>
                                 <p className="font-roboto text-sm text-gray-500">Provincial Resiliency Office</p>
-                                <a
-                                    href="mailto:resiliency.office_ilocosnorte@yahoo.com"
-                                    className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                                >
-                                    resiliency.office_ilocosnorte@yahoo.com
-                                </a>
-                                <a href="tel:+0963 859 9555" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                    0963 859 9555
-                                </a>
+                                <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">resiliency.office_ilocosnorte@yahoo.com</p>
+                                <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">0963 859 9555</p>
                             </div>
                             <div>
                                 <p className="font-roboto text-sm text-gray-500">Ilocos Norte Police Provincial Office</p>
 
-                                <a href="tel:+0917 651 8047" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                    0917 651 8047
-                                </a>
-                                <a href="tel:+0998 598 5019" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                    0998 598 5019
-                                </a>
+                                <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">0917 651 8047</p>
+                                <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">0998 598 5019</p>
                             </div>
                         </div>
                     </div>
@@ -159,8 +151,6 @@ export default function Footer() {
                     </div>
                 </div>
             </div>
-            
-
         </footer>
     );
 }
