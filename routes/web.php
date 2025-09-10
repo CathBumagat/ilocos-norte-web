@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BacController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
@@ -15,6 +16,8 @@ Route::middleware([
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+
+    Route::get('/bac', [BacController::class, 'index'])->name('bac.index');
 });
 
 require __DIR__.'/settings.php';
