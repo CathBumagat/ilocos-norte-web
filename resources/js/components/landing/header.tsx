@@ -1,9 +1,9 @@
-import { Dialog, DialogPanel } from '@headlessui/react';
-import { Menu, X } from 'lucide-react';
+import { Dialog, DialogPanel, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import clsx from 'clsx';
+import { ChevronDownIcon, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const navigation = [
-    { name: 'Government', href: '#' },
     { name: 'Services', href: '#' },
     { name: 'Transparency', href: '#' },
     { name: 'News', href: '#' },
@@ -22,7 +22,10 @@ export default function Header() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
     return (
-        <header id="header" className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${scrolled ? 'bg-[#033384] shadow-md' : 'bg-transparent'}`}>
+        <header
+            id="header"
+            className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${scrolled ? 'bg-[#033384] shadow-xs' : 'bg-transparent'}`}
+        >
             <nav aria-label="Global" className="mx-auto w-full max-w-7xl px-4 py-2 lg:px-0">
                 <div className="flex items-center justify-between">
                     <div className="flex lg:flex-1">
@@ -45,12 +48,94 @@ export default function Header() {
                             <Menu />
                         </button>
                     </div>
-                    <div className="hidden lg:flex lg:gap-x-8">
-                        {navigation.map((item) => (
-                            <a key={item.name} href={item.href} className="text-sm/6 font-semibold text-white hover:text-blue-500">
-                                {item.name}
-                            </a>
-                        ))}
+                    <div className="hidden lg:flex lg:gap-x-5">
+                        <Popover>
+                            {({ open }) => (
+                                <>
+                                    <PopoverButton className="flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold text-white focus:outline-none data-active:text-white data-focus:outline data-focus:outline-white data-hover:text-blue-500">
+                                        Government <ChevronDownIcon className={clsx('size-5 flex-none', open && 'rotate-180')} />
+                                    </PopoverButton>
+                                    <PopoverPanel
+                                        transition
+                                        anchor="bottom"
+                                        className="divide-gray/5 z-10 min-w-60 divide-y rounded-xl bg-white text-sm/6 shadow-sm transition duration-200 ease-in-out [--anchor-gap:--spacing(5)] data-closed:-translate-y-1 data-closed:opacity-0"
+                                    >
+                                        <div className="p-3">
+                                            <a
+                                                className="block rounded-lg px-3 py-2 text-[#033384] transition hover:bg-[#033384] hover:text-white"
+                                                href="#"
+                                            >
+                                                <p className="font-semibold">History</p>
+                                            </a>
+                                            <a
+                                                className="block rounded-lg px-3 py-2 text-[#033384] transition hover:bg-[#033384] hover:text-white"
+                                                href="#"
+                                            >
+                                                <p className="font-semibold">Department and Offices</p>
+                                            </a>
+                                            <a
+                                                className="block rounded-lg px-3 py-2 text-[#033384] transition hover:bg-[#033384] hover:text-white"
+                                                href="#"
+                                            >
+                                                <p className="font-semibold">Cities and Municipalities</p>
+                                            </a>
+                                        </div>
+                                        <div className="h-20"></div>
+                                    </PopoverPanel>
+                                </>
+                            )}
+                        </Popover>
+                        <Popover>
+                            <PopoverButton className="flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold text-white focus:outline-none data-active:text-white data-focus:outline data-focus:outline-white data-hover:text-blue-500">
+                                Services <ChevronDownIcon aria-hidden="true" className="size-5 flex-none" />
+                            </PopoverButton>
+                            <PopoverPanel
+                                transition
+                                anchor="bottom"
+                                className="z-10 divide-y divide-white/5 rounded-xl bg-white/5 text-sm/6 transition duration-200 ease-in-out [--anchor-gap:--spacing(5)] data-closed:-translate-y-1 data-closed:opacity-0"
+                            >
+                                <div className="p-3">
+                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
+                                        <p className="font-semibold text-white">Insights</p>
+                                    </a>
+                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
+                                        <p className="font-semibold text-white">Automations</p>
+                                    </a>
+                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
+                                        <p className="font-semibold text-white">Reports</p>
+                                    </a>
+                                </div>
+                            </PopoverPanel>
+                        </Popover>
+                        <Popover>
+                            <PopoverButton className="flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold text-white focus:outline-none data-active:text-white data-focus:outline data-focus:outline-white data-hover:text-blue-500">
+                                Transparency <ChevronDownIcon aria-hidden="true" className="size-5 flex-none" />
+                            </PopoverButton>
+                            <PopoverPanel
+                                transition
+                                anchor="bottom"
+                                className="z-10 w-auto divide-y divide-white/5 rounded-xl bg-white text-sm/6 transition duration-200 ease-in-out [--anchor-gap:--spacing(5)] data-closed:-translate-y-1 data-closed:opacity-0"
+                            >
+                                <div className="p-3">
+                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
+                                        <p className="font-semibold text-[#033384] hover:text-blue-500">Bids and Awards</p>
+                                    </a>
+                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
+                                        <p className="font-semibold text-[#033384] hover:text-blue-500">Financial Reports</p>
+                                    </a>
+                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
+                                        <p className="font-semibold text-[#033384] hover:text-blue-500">Downloads</p>
+                                    </a>
+                                </div>
+                            </PopoverPanel>
+                        </Popover>
+                        <a href="#" className="text-sm/6 font-semibold text-white hover:text-blue-500">
+                            News
+                        </a>
+
+                        <a href="#" className="text-sm/6 font-semibold text-white hover:text-blue-500">
+                            Contact
+                        </a>
                     </div>
                 </div>
             </nav>
