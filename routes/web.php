@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\BacController;
-use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BacController;
+use App\Http\Controllers\Admin\BidAndAwardController;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
 Route::get('/', function () {
@@ -18,6 +19,13 @@ Route::middleware([
     })->name('dashboard');
 
     Route::get('/bac', [BacController::class, 'index'])->name('bac.index');
+
+    Route::resource('bid-and-award', BidAndAwardController::class)->only([
+        'index', 'show'
+    ])->names([
+        'index' => 'bid-and-award.index',
+        'show' => 'bid-and-award.show',
+    ]);
 });
 
 require __DIR__.'/settings.php';
