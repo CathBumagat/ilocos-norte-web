@@ -168,10 +168,10 @@ export default function HomePage() {
                     <div className="mx-auto w-full max-w-7xl px-5 lg:px-0">
                         <div className="flex flex-col md:flex-row">
                             <div className="order-2 flex flex-col md:order-1">
-                                <h2 className="mb-5 font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">
+                                <h2 className="mb-5 font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl hidden md:block">
                                     PROVINCIAL GOVERNMENT
                                 </h2>
-                                <div className="space-y-4">
+                                <div className="space-y-2 md:space-y-3">
                                     <ButtonCard title="GOVERNOR" link="/governor">
                                         <SquareUserRound />
                                     </ButtonCard>
@@ -194,6 +194,9 @@ export default function HomePage() {
                             </div>
 
                             <div className="order-1 flex flex-col items-center md:order-2">
+                                 <h2 className="self-start mb-5 font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl md:hidden">
+                                    PROVINCIAL GOVERNMENT
+                                </h2>
                                 {/* Images container */}
                                 <div className="relative flex items-center justify-center">
                                     <img
@@ -210,7 +213,7 @@ export default function HomePage() {
                                 </div>
 
                                 <div className="mt-6 mb-10 text-center md:hidden">
-                                    <h3 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-3xl md:text-4xl">
+                                    <h3 className="font-roboto-slab text-2xl font-bold text-[#033384] sm:text-3xl md:text-4xl">
                                         Hon. Cecilia Araneta Marcos
                                     </h3>
                                     <p className="font-roboto-slab text-base leading-relaxed text-gray-700 sm:text-sm md:text-base lg:text-xl">
@@ -329,7 +332,7 @@ export default function HomePage() {
                                     </a>
                                 </div>
                                   <div className="group relative">
-                                    <a href="#" target="_blank">
+                                    <a href="https://sumbong-in.ilocosnorte.ph" target="_blank">
                                         <img
                                             src="https://picsum.photos/seed/picsum/200/300"
                                             alt="ILOCOS NORTE INVEST"
