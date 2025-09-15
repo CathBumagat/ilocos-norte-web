@@ -25,3 +25,14 @@ export interface Document {
     created_at: string;
     updated_at: string;
 }
+
+export interface BidAndAward {
+    id: number;
+    title: string;
+    details: string;
+    series: string;
+    bac_supplier_id: number;
+    user_id: number;
+    supplier?: Supplier;
+    documents?: Document[];
+}

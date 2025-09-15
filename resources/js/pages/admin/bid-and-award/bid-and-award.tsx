@@ -1,12 +1,11 @@
 import { DataTable } from '@/components/data-table';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
-import { dashboard } from '@/routes';
 import { create, index } from '@/routes/bid-and-award';
 import { type BreadcrumbItem } from '@/types';
+import { BidAndAward as BidAndAwardType } from '@/types/bid-and-award';
 import { Head, Link } from '@inertiajs/react';
-import { BidsAndAwards, columns } from './table';
-import { Button } from '@/components/ui/button';
+import { columns } from './table';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -15,7 +14,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-export default function BidAndAward({ BidsAndAwards }: { BidsAndAwards: BidsAndAwards[] }) {
+export default function BidAndAward({ BidsAndAwards }: { BidsAndAwards: BidAndAwardType[] }) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Bid and Award" />
@@ -35,11 +34,9 @@ export default function BidAndAward({ BidsAndAwards }: { BidsAndAwards: BidsAndA
                     <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
                 </div> */}
                 <Button className="btn btn-primary mb-1" asChild>
-                    <Link href={create().url}>
-                        Create Bid and Award
-                    </Link>
+                    <Link href={create().url}>Create Bid and Award</Link>
                 </Button>
-                    <DataTable columns={columns} data={BidsAndAwards}></DataTable>
+                <DataTable columns={columns} data={BidsAndAwards}></DataTable>
             </div>
         </AppLayout>
     );

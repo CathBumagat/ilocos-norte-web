@@ -67,7 +67,14 @@ class BidAndAwardController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $bidAndAward = Bac::findOrFail($id);
+        $suppliers = BacSupplier::orderby('name')->get();
+        $documentTypes = BacDocType::orderby('name')->get();
+        return Inertia::render('admin/bid-and-award/edit', [
+            'BidAndAward' => $bidAndAward,
+            'Suppliers' => $suppliers,
+            'DocumentTypes' => $documentTypes,
+        ]);
     }
 
     /**
@@ -75,7 +82,18 @@ class BidAndAwardController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'details' => 'required|string',
+            'series' => 'required|string|unique:bacs,series|max:255',
+            'bac_supplier_id' => 'nullable|exists:bac_suppliers,id',
+        ], [], [
+            'bac_supplier_id' => 'supplier',
+        ]);
+
+        dd($validated);
+        $bidAndAward = Bac::findOrFail($id);
+        $bidAndAward->update($validated);
     }
 
     /**

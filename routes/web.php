@@ -21,12 +21,14 @@ Route::middleware([
     Route::get('/bac', [BacController::class, 'index'])->name('bac.index');
 
     Route::resource('bid-and-award', BidAndAwardController::class)->only([
-        'index', 'show', 'create', 'store',
+        'index', 'show', 'create', 'store', 'edit', 'update'
     ])->names([
         'index' => 'bid-and-award.index',
         'show' => 'bid-and-award.show',
         'create' => 'bid-and-award.create',
         'store' => 'bid-and-award.store',
+        'edit' => 'bid-and-award.edit',
+        'update' => 'bid-and-award.update',
     ]);
 });
 
