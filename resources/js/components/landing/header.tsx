@@ -1,14 +1,17 @@
-import { Dialog, DialogPanel, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
-import clsx from 'clsx';
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuLink,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+    navigationMenuTriggerStyle,
+} from '@/components/landing/navigation-menu';
+import { navigation } from '@/data/navigation-links';
+import { Dialog, DialogPanel, Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react';
+import { Link } from '@inertiajs/react';
 import { ChevronDownIcon, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-
-const navigation = [
-    { name: 'Services', href: '#' },
-    { name: 'Transparency', href: '#' },
-    { name: 'News', href: '#' },
-    { name: 'Contact', href: '#' },
-];
 
 export default function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -49,93 +52,40 @@ export default function Header() {
                         </button>
                     </div>
                     <div className="hidden lg:flex lg:gap-x-5">
-                        <Popover>
-                            {({ open }) => (
-                                <>
-                                    <PopoverButton className="flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold text-white focus:outline-none data-active:text-white data-focus:outline data-focus:outline-white data-hover:text-blue-500">
-                                        Government <ChevronDownIcon className={clsx('size-5 flex-none', open && 'rotate-180')} />
-                                    </PopoverButton>
-                                    <PopoverPanel
-                                        transition
-                                        anchor="bottom"
-                                        className="divide-gray/5 z-10 min-w-60 divide-y rounded-xl bg-white text-sm/6 shadow-sm transition duration-200 ease-in-out [--anchor-gap:--spacing(5)] data-closed:-translate-y-1 data-closed:opacity-0"
-                                    >
-                                        <div className="p-3">
-                                            <a
-                                                className="block rounded-lg px-3 py-2 text-[#033384] transition hover:bg-[#033384] hover:text-white"
-                                                href="#"
-                                            >
-                                                <p className="font-semibold">History</p>
-                                            </a>
-                                            <a
-                                                className="block rounded-lg px-3 py-2 text-[#033384] transition hover:bg-[#033384] hover:text-white"
-                                                href="#"
-                                            >
-                                                <p className="font-semibold">Department and Offices</p>
-                                            </a>
-                                            <a
-                                                className="block rounded-lg px-3 py-2 text-[#033384] transition hover:bg-[#033384] hover:text-white"
-                                                href="#"
-                                            >
-                                                <p className="font-semibold">Cities and Municipalities</p>
-                                            </a>
-                                        </div>
-                                        <div className="h-20"></div>
-                                    </PopoverPanel>
-                                </>
-                            )}
-                        </Popover>
-                        <Popover>
-                            <PopoverButton className="flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold text-white focus:outline-none data-active:text-white data-focus:outline data-focus:outline-white data-hover:text-blue-500">
-                                Services <ChevronDownIcon aria-hidden="true" className="size-5 flex-none" />
-                            </PopoverButton>
-                            <PopoverPanel
-                                transition
-                                anchor="bottom"
-                                className="z-10 divide-y divide-white/5 rounded-xl bg-white/5 text-sm/6 transition duration-200 ease-in-out [--anchor-gap:--spacing(5)] data-closed:-translate-y-1 data-closed:opacity-0"
-                            >
-                                <div className="p-3">
-                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
-                                        <p className="font-semibold text-white">Insights</p>
-                                    </a>
-                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
-                                        <p className="font-semibold text-white">Automations</p>
-                                    </a>
-                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
-                                        <p className="font-semibold text-white">Reports</p>
-                                    </a>
-                                </div>
-                            </PopoverPanel>
-                        </Popover>
-                        <Popover>
-                            <PopoverButton className="flex cursor-pointer items-center gap-x-1 text-sm/6 font-semibold text-white focus:outline-none data-active:text-white data-focus:outline data-focus:outline-white data-hover:text-blue-500">
-                                Transparency <ChevronDownIcon aria-hidden="true" className="size-5 flex-none" />
-                            </PopoverButton>
-                            <PopoverPanel
-                                transition
-                                anchor="bottom"
-                                className="z-10 w-auto divide-y divide-white/5 rounded-xl bg-white text-sm/6 transition duration-200 ease-in-out [--anchor-gap:--spacing(5)] data-closed:-translate-y-1 data-closed:opacity-0"
-                            >
-                                <div className="p-3">
-                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
-                                        <p className="font-semibold text-[#033384] hover:text-blue-500">Bids and Awards</p>
-                                    </a>
-                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
-                                        <p className="font-semibold text-[#033384] hover:text-blue-500">Financial Reports</p>
-                                    </a>
-                                    <a className="block rounded-lg px-3 py-2 transition hover:bg-white/5" href="#">
-                                        <p className="font-semibold text-[#033384] hover:text-blue-500">Downloads</p>
-                                    </a>
-                                </div>
-                            </PopoverPanel>
-                        </Popover>
-                        <a href="#" className="text-sm/6 font-semibold text-white hover:text-blue-500">
-                            News
-                        </a>
-
-                        <a href="#" className="text-sm/6 font-semibold text-white hover:text-blue-500">
-                            Contact
-                        </a>
+                        <NavigationMenu viewport={false}>
+                            <NavigationMenuList>
+                                {navigation.map((item) => (
+                                    <NavigationMenuItem key={item.name}>
+                                        {/* If item has children → dropdown */}
+                                        {item.children ? (
+                                            <>
+                                                <NavigationMenuTrigger>{item.name}</NavigationMenuTrigger>
+                                                <NavigationMenuContent>
+                                                    <ul className="grid w-[200px] gap-1">
+                                                        {item.children.map((child) => (
+                                                            <li key={child.name}>
+                                                                <NavigationMenuLink asChild>
+                                                                    <Link
+                                                                        href={child.href}
+                                                                        className="block rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                                                                    >
+                                                                        {child.name}
+                                                                    </Link>
+                                                                </NavigationMenuLink>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </NavigationMenuContent>
+                                            </>
+                                        ) : (
+                                            <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                                                <Link href={item.href}>{item.name}</Link>
+                                            </NavigationMenuLink>
+                                        )}
+                                    </NavigationMenuItem>
+                                ))}
+                            </NavigationMenuList>
+                        </NavigationMenu>
                     </div>
                 </div>
             </nav>
@@ -158,15 +108,39 @@ export default function Header() {
                     <div className="mt-6 flow-root">
                         <div className="-my-6 divide-y divide-white/10">
                             <div className="space-y-2 py-6">
-                                {navigation.map((item) => (
-                                    <a
-                                        key={item.name}
-                                        href={item.href}
-                                        className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-800 hover:bg-gray-200"
-                                    >
-                                        {item.name}
-                                    </a>
-                                ))}
+                                {navigation.map((item) =>
+                                    item.children ? (
+                                        <Disclosure key={item.name} as="div" className="-mx-3">
+                                            <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pr-3.5 pl-3 text-base font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5">
+                                                {item.name}
+                                                <ChevronDownIcon
+                                                    aria-hidden="true"
+                                                    className="size-5 flex-none transition-transform group-data-[open]:rotate-180"
+                                                />
+                                            </DisclosureButton>
+                                            <DisclosurePanel className="mt-2 space-y-2">
+                                                {item.children.map((child) => (
+                                                    <DisclosureButton
+                                                        key={child.name}
+                                                        as="a"
+                                                        href={child.href}
+                                                        className="block rounded-lg py-2 pr-3 pl-6 text-sm font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5"
+                                                    >
+                                                        {child.name}
+                                                    </DisclosureButton>
+                                                ))}
+                                            </DisclosurePanel>
+                                        </Disclosure>
+                                    ) : (
+                                        <a
+                                            key={item.name}
+                                            href={item.href}
+                                            className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold text-gray-800 hover:bg-gray-200 dark:text-white dark:hover:bg-white/5"
+                                        >
+                                            {item.name}
+                                        </a>
+                                    ),
+                                )}
                             </div>
                         </div>
                     </div>
