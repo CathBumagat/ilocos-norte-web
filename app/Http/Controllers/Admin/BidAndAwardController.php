@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Bac;
 use Inertia\Inertia;
+use App\Models\BacSupplier;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\BacDocType;
 
 class BidAndAwardController extends Controller
 {
@@ -25,7 +27,12 @@ class BidAndAwardController extends Controller
      */
     public function create()
     {
-        //
+        $suppliers = BacSupplier::orderby('name')->get();
+        $documentTypes = BacDocType::orderby('name')->get();
+        return Inertia::render('admin/bid-and-award/create', [
+            'Suppliers' => $suppliers,
+            'DocumentTypes' => $documentTypes,
+        ]);
     }
 
     /**
@@ -33,7 +40,18 @@ class BidAndAwardController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'details' => 'required|string',
+            'series' => 'required|string|unique:bacs,series|max:255',
+            'bac_supplier_id' => 'nullable|exists:bac_suppliers,id',
+        ], [], [
+            'bac_supplier_id' => 'supplier',
+        ]);
+
+        Bac::create($validated);
+
+        // return redirect()->route('admin.bid-and-award.create');
     }
 
     /**

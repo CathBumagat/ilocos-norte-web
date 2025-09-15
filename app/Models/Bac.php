@@ -10,9 +10,9 @@ class Bac extends Model
 {
     protected $fillable = [
         'id',
-        'title varchar',
-        'details text',
-        'series varchar',
+        'title',
+        'details',
+        'series',
         'bac_supplier_id',
         'user_idr',
     ];

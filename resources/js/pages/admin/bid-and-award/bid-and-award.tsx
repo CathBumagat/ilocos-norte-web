@@ -2,10 +2,11 @@ import { DataTable } from '@/components/data-table';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import AppLayout from '@/layouts/app-layout';
 import { dashboard } from '@/routes';
-import { index } from '@/routes/bid-and-award';
+import { create, index } from '@/routes/bid-and-award';
 import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { BidsAndAwards, columns } from './table';
+import { Button } from '@/components/ui/button';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -29,11 +30,16 @@ export default function BidAndAward({ BidsAndAwards }: { BidsAndAwards: BidsAndA
                     <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
                         <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
                     </div>
-                </div> */}
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    {/* <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" /> */}
-                    <DataTable columns={columns} data={BidsAndAwards}></DataTable>
                 </div>
+                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
+                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+                </div> */}
+                <Button className="btn btn-primary mb-1" asChild>
+                    <Link href={create().url}>
+                        Create Bid and Award
+                    </Link>
+                </Button>
+                    <DataTable columns={columns} data={BidsAndAwards}></DataTable>
             </div>
         </AppLayout>
     );
