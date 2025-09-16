@@ -42,14 +42,14 @@ export const columns: ColumnDef<BidAndAward>[] = [
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                        <Link href={`/bid-and-award/${BidAndAward.id}`}>
+                        <Link href={`/admin/bid-and-award/${BidAndAward.id}`}>
                             <DropdownMenuItem>View</DropdownMenuItem>
                         </Link>
                         <DropdownMenuSeparator />
-                        <Link href={`/bid-and-award/${BidAndAward.id}/edit`}>
+                        <Link href={`/admin/bid-and-award/${BidAndAward.id}/edit`}>
                             <DropdownMenuItem>Edit</DropdownMenuItem>
                         </Link>
-                        <Link href={`/bid-and-award/${BidAndAward.id}/destroy`}>
+                        <Link href={`/admin/bid-and-award/${BidAndAward.id}/destroy`}>
                             <DropdownMenuItem>Delete</DropdownMenuItem>
                         </Link>
                     </DropdownMenuContent>

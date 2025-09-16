@@ -32,7 +32,7 @@ export default function BidAndAward({ Suppliers, DocumentTypes }: { Suppliers: S
             <Head title="Bid and Award - create" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <Card>
-                    <Form action="/bid-and-award" method="post" onSuccess={() => toast('Event has been created.')} resetOnSuccess>
+                    <Form action="/admin/bid-and-award" method="post" onSuccess={() => toast('Event has been created.')} resetOnSuccess>
                         <CardHeader>
                             <CardTitle>Create Bid and Award</CardTitle>
                             <CardDescription>Create a bid and award to be used in the procurement process</CardDescription>
