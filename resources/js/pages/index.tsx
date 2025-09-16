@@ -25,7 +25,7 @@ import { bids, financial } from '@/data/transparency';
 export default function HomePage() {
     return (
         <>
-            <Header />
+            <Header isHomePage />
             <main>
                 <section
                     id="hero"
@@ -168,7 +168,7 @@ export default function HomePage() {
                     <div className="mx-auto w-full max-w-7xl px-5 lg:px-0">
                         <div className="flex flex-col md:flex-row">
                             <div className="order-2 flex flex-col md:order-1">
-                                <h2 className="mb-5 font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl hidden md:block">
+                                <h2 className="mb-5 hidden font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:block md:text-5xl">
                                     PROVINCIAL GOVERNMENT
                                 </h2>
                                 <div className="space-y-2 md:space-y-3">
@@ -194,7 +194,7 @@ export default function HomePage() {
                             </div>
 
                             <div className="order-1 flex flex-col items-center md:order-2">
-                                 <h2 className="self-start mb-5 font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl md:hidden">
+                                <h2 className="mb-5 self-start font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:hidden md:text-5xl">
                                     PROVINCIAL GOVERNMENT
                                 </h2>
                                 {/* Images container */}
@@ -331,7 +331,7 @@ export default function HomePage() {
                                         </span>
                                     </a>
                                 </div>
-                                  <div className="group relative">
+                                <div className="group relative">
                                     <a href="https://sumbong-in.ilocosnorte.ph" target="_blank">
                                         <img
                                             src="https://picsum.photos/seed/picsum/200/300"
