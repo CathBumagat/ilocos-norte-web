@@ -7,8 +7,12 @@ use App\Http\Controllers\Admin\BidAndAwardController;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
 Route::get('/', function () {
-    return Inertia::render('welcome');
+    return Inertia::render('landing/index');
 })->name('home');
+
+Route::get('/bac', function () {
+    return Inertia::render('landing/bac');
+})->name('landing.bac');
 
 Route::middleware([
     'auth',
@@ -18,10 +22,14 @@ Route::middleware([
         return Inertia::render('dashboard');
     })->name('dashboard');
 
-    Route::get('/bac', [BacController::class, 'index'])->name('bac.index');
 
-    Route::resource('bid-and-award', BidAndAwardController::class)->only([
-        'index', 'show', 'create', 'store', 'edit', 'update'
+    Route::resource('admin/bid-and-award', BidAndAwardController::class)->only([
+        'index',
+        'show',
+        'create',
+        'store',
+        'edit',
+        'update'
     ])->names([
         'index' => 'bid-and-award.index',
         'show' => 'bid-and-award.show',

@@ -56,7 +56,7 @@ export default function Header() {
                             <NavigationMenuList>
                                 {navigation.map((item) => (
                                     <NavigationMenuItem key={item.name}>
-                                        {/* If item has children → dropdown */}
+                                 
                                         {item.children ? (
                                             <>
                                                 <NavigationMenuTrigger>{item.name}</NavigationMenuTrigger>
@@ -67,7 +67,7 @@ export default function Header() {
                                                                 <NavigationMenuLink asChild>
                                                                     <Link
                                                                         href={child.href}
-                                                                        className="block rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                                                                        className="block rounded-md text-sm font-medium text-gray-800 hover:text-white hover:bg-[#033384] dark:text-white dark:hover:bg-blue-500"
                                                                     >
                                                                         {child.name}
                                                                     </Link>
