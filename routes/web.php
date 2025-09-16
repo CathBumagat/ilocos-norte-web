@@ -7,12 +7,49 @@ use App\Http\Controllers\Admin\BidAndAwardController;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
 Route::get('/', function () {
-    return Inertia::render('landing/index');
+    return Inertia::render('index');
 })->name('home');
 
+
+
+
+
+// Service Links
+Route::get('/job-opportunities', function () {
+    return Inertia::render('landing/services/job-opportunities');
+})->name('landing.job-opportunities');
+
+Route::get('/scholarship', function () {
+    return Inertia::render('landing/services/scholarship');
+})->name('landing.scholarship');
+
+Route::get('/agri-ka-dito', function () {
+    return Inertia::render('landing/services/agri-ka-dito');
+})->name('landing.agri-ka-dito');
+
+
+
+
+// Transparency Links
 Route::get('/bac', function () {
-    return Inertia::render('landing/bac');
+    return Inertia::render('landing/transparency/bac');
 })->name('landing.bac');
+Route::get('/financial-report', function () {
+    return Inertia::render('landing/transparency/financial-report');
+})->name('landing.financial-report');
+Route::get('/downloadable-forms', function () {
+    return Inertia::render('landing/transparency/downloadable-forms');
+})->name('landing.downloadable-forms');
+Route::get('/citizen-charter', function () {
+    return Inertia::render('landing/transparency/citizen-charter');
+})->name('landing.citizen-charter');
+Route::get('/ecological-profile', function () {
+    return Inertia::render('landing/transparency/ecological-profile');
+})->name('landing.ecological-profile');
+Route::get('/aslg-report', function () {
+    return Inertia::render('landing/transparency/aslg-report');
+})->name('landing.aslg-report');
+
 
 Route::middleware([
     'auth',
