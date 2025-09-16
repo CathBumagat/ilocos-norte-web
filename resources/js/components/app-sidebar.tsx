@@ -7,6 +7,7 @@ import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
 import { BookOpen, Folder, LayoutGrid, Barcode } from 'lucide-react';
 import AppLogo from './app-logo';
+import { index as BidAndAward } from '@/routes/bid-and-award';
 
 const mainNavItems: NavItem[] = [
     {
@@ -16,23 +17,22 @@ const mainNavItems: NavItem[] = [
     },
     {
         title: 'Bids and Awards',
-        href: '/bac',
+        href: BidAndAward(),
         icon: Barcode,
     },
-
 ];
 
 const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
+    // {
+    //     title: 'Repository',
+    //     href: 'https://github.com/laravel/react-starter-kit',
+    //     icon: Folder,
+    // },
+    // {
+    //     title: 'Documentation',
+    //     href: 'https://laravel.com/docs/starter-kits#react',
+    //     icon: BookOpen,
+    // },
 ];
 
 export function AppSidebar() {
