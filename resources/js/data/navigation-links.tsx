@@ -16,7 +16,7 @@ export const navigation = [
         children: [
             { name: 'Bids and Awards', href: '#' },
             { name: 'Financial Reports', href: '#' },
-            { name: 'Downloads', href: '#' },
+            { name: 'Downloadable Forms', href: '#' },
         ],
     },
     { name: 'News', href: '#' },
