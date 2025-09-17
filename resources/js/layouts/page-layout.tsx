@@ -33,13 +33,15 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
                 >
                     <div className="mx-auto flex h-full max-w-7xl flex-col items-start justify-end p-5 md:px-0 md:py-5">
                         <h2 className="font-roboto-slab text-3xl font-bold text-white drop-shadow-lg md:text-4xl">{title}</h2>
-                        <Breadcrumbs breadcrumbs={breadcrumbs} className="text-white" />
                     </div>
                 </div>
             </section>
 
-            <section className="p-5 md:px-0 md:py-8">
+            <section className="bg-[#F0F0F0] p-5 md:px-0 md:py-8">
                 <div className="mx-auto max-w-7xl">
+                    <div className="mb-5">
+                        <Breadcrumbs breadcrumbs={breadcrumbs} />
+                    </div>
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-7 md:gap-10">
                         <div className="order-2 min-h-130 md:order-1 md:col-span-5">{children}</div>
                         <div className="order-1 md:order-2 md:col-span-2">
