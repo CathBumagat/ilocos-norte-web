@@ -5,6 +5,7 @@ import Footer from '@/components/landing/footer';
 import Header from '@/components/landing/header';
 import { BreadcrumbItem } from '@/types';
 import { usePage } from '@inertiajs/react';
+import { Link } from 'lucide-react';
 
 interface LinkItem {
     title: string;
@@ -40,8 +41,13 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
             <section className="p-5 md:px-0 md:py-8">
                 <div className="mx-auto max-w-7xl">
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-7 md:gap-10">
-                        <div className="md:col-span-2">
-                            <h3 className="font-roboto-slab text-3xl font-semibold text-[#033384] dark:text-white">{sideBarTitle}</h3>
+                        <div className="order-2 min-h-130 md:order-1 md:col-span-5">{children}</div>
+                        <div className="order-1 md:order-2 md:col-span-2">
+                            <h3 className="font-roboto-slab text-3xl font-semibold text-primary-blue dark:text-white">
+                                {' '}
+                                <Link className="mr-2 inline-block" />
+                                {sideBarTitle}
+                            </h3>
                             <hr className="my-3 border-gray-500 md:my-4 dark:border-neutral-500" />
                             <div className="space-y-1.5">
                                 {links.map(({ title, href }) => (
@@ -49,7 +55,6 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
                                 ))}
                             </div>
                         </div>
-                        <div className="min-h-130 md:col-span-5">{children}</div>
                     </div>
                 </div>
             </section>

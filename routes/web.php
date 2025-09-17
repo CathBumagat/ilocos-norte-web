@@ -4,6 +4,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BacController;
 use App\Http\Controllers\Admin\BidAndAwardController;
+use App\Models\Office;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
 Route::get('/', function () {
@@ -12,7 +13,26 @@ Route::get('/', function () {
 
 
 
+// Government Links
+Route::get('/history', function () {
+    return Inertia::render('landing/government/history');
+})->name('landing.history');
 
+Route::get('/mission-vision', function () {
+    return Inertia::render('landing/government/mission-vision');
+})->name('landing.mission-vision');
+
+Route::get('/department-offices', function () {
+    return Inertia::render('landing/government/department-offices', ['offices' => Office::all()]);
+})->name('landing.department-office');
+
+Route::get('/cities-municipalities', function () {
+    return Inertia::render('landing/government/cities-municipalities');
+})->name('landing.cities-municipalities');
+
+Route::get('/speeches', function () {
+    return Inertia::render('landing/government/speeches');
+})->name('landing.speeches');
 
 // Service Links
 Route::get('/job-opportunities', function () {
@@ -26,8 +46,6 @@ Route::get('/scholarship', function () {
 Route::get('/agri-ka-dito', function () {
     return Inertia::render('landing/services/agri-ka-dito');
 })->name('landing.agri-ka-dito');
-
-
 
 
 // Transparency Links

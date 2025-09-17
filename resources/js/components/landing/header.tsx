@@ -37,7 +37,7 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                             <span className="sr-only"></span>
                             <div className="flex space-x-2">
                                 <img alt="" src="/images/logos/ilocosnorte.png" className="h-12 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-12 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas.png" className="h-12 w-auto" />
                             </div>
                         </a>
                     </div>
@@ -63,13 +63,13 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                                                 <NavigationMenuContent>
                                                     <ul className="grid w-[200px] gap-1">
                                                         {item.children.map((child) => (
-                                                            <li key={child.name}>
+                                                            <li key={child.title}>
                                                                 <NavigationMenuLink asChild>
                                                                     <Link
                                                                         href={child.href}
                                                                         className="block rounded-md text-sm font-medium text-gray-800 hover:bg-[#033384] hover:text-white dark:text-white dark:hover:bg-blue-500"
                                                                     >
-                                                                        {child.name}
+                                                                        {child.title}
                                                                     </Link>
                                                                 </NavigationMenuLink>
                                                             </li>
@@ -121,12 +121,12 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                                             <DisclosurePanel className="mt-2 space-y-2">
                                                 {item.children.map((child) => (
                                                     <DisclosureButton
-                                                        key={child.name}
+                                                        key={child.title}
                                                         as="a"
                                                         href={child.href}
                                                         className="block rounded-lg py-2 pr-3 pl-6 text-sm font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5"
                                                     >
-                                                        {child.name}
+                                                        {child.title}
                                                     </DisclosureButton>
                                                 ))}
                                             </DisclosurePanel>

@@ -56,7 +56,7 @@ export default function HomePage() {
 
                 <section className="bg-white py-10 md:py-15" id="services">
                     <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
-                        <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">GOVERNMENT SERVICES</h2>
+                        <h2 className="font-roboto-slab text-3xl font-bold text-primary-blue sm:text-4xl md:text-5xl">GOVERNMENT SERVICES</h2>
                         <p className="font-roboto text-sm text-gray-500">
                             Ilocos Norte offers accessible services that empower people and strengthen communities.
                         </p>
@@ -168,7 +168,7 @@ export default function HomePage() {
                     <div className="mx-auto w-full max-w-7xl px-5 lg:px-0">
                         <div className="flex flex-col md:flex-row">
                             <div className="order-2 flex flex-col md:order-1">
-                                <h2 className="mb-5 hidden font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:block md:text-5xl">
+                                <h2 className="mb-5 hidden font-roboto-slab text-3xl font-bold text-primary-blue sm:text-4xl md:block md:text-5xl">
                                     PROVINCIAL GOVERNMENT
                                 </h2>
                                 <div className="space-y-2 md:space-y-3">
@@ -184,7 +184,7 @@ export default function HomePage() {
                                 </div>
 
                                 <div className="mt-auto mb-10 hidden md:block">
-                                    <h3 className="font-roboto-slab text-4xl font-bold text-[#033384] sm:text-3xl md:text-4xl">
+                                    <h3 className="font-roboto-slab text-4xl font-bold text-primary-blue sm:text-3xl md:text-4xl">
                                         Hon. Cecilia Araneta Marcos
                                     </h3>
                                     <p className="font-roboto-slab text-xs leading-relaxed text-gray-700 sm:text-sm md:text-base lg:text-xl">
@@ -194,7 +194,7 @@ export default function HomePage() {
                             </div>
 
                             <div className="order-1 flex flex-col items-center md:order-2">
-                                <h2 className="mb-5 self-start font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:hidden md:text-5xl">
+                                <h2 className="mb-5 self-start font-roboto-slab text-3xl font-bold text-primary-blue sm:text-4xl md:hidden md:text-5xl">
                                     PROVINCIAL GOVERNMENT
                                 </h2>
                                 {/* Images container */}
@@ -213,7 +213,7 @@ export default function HomePage() {
                                 </div>
 
                                 <div className="mt-6 mb-10 text-center md:hidden">
-                                    <h3 className="font-roboto-slab text-2xl font-bold text-[#033384] sm:text-3xl md:text-4xl">
+                                    <h3 className="font-roboto-slab text-2xl font-bold text-primary-blue sm:text-3xl md:text-4xl">
                                         Hon. Cecilia Araneta Marcos
                                     </h3>
                                     <p className="font-roboto-slab text-base leading-relaxed text-gray-700 sm:text-sm md:text-base lg:text-xl">
@@ -245,33 +245,33 @@ export default function HomePage() {
                                 <img src="/images/logos/transparency-seal.png" alt="Transparency Seal" className="h-auto w-15 max-w-full md:w-18" />
                             </div>
                             <div>
-                                <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">TRANSPARENCY</h2>
+                                <h2 className="font-roboto-slab text-3xl font-bold text-primary-blue sm:text-4xl md:text-5xl">TRANSPARENCY</h2>
                                 <p className="font-roboto text-sm text-gray-500">Quick access to important government reports and resources.</p>
                             </div>
                         </div>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
                             <div className="flex flex-col bg-white p-7">
-                                <h2 className="mb-5 font-roboto-slab text-2xl font-bold text-[#033384]">BIDS AND AWARDS</h2>
+                                <h2 className="mb-5 font-roboto-slab text-2xl font-bold text-primary-blue">BIDS AND AWARDS</h2>
                                 <div className="flex-1 space-y-4">
                                     {bids.map((item, index) => (
                                         <TransparencyLink key={index} transparency={item} type="bid" />
                                     ))}
                                 </div>
                                 <div className="mt-8 text-center">
-                                    <a href="#" className="font-roboto-slab text-base font-bold text-[#033384] underline">
+                                    <a href="#" className="font-roboto-slab text-base font-bold text-primary-blue underline">
                                         More Bids and Awards
                                     </a>
                                 </div>
                             </div>
                             <div className="flex flex-col bg-white p-7">
-                                <h2 className="mb-5 font-roboto-slab text-2xl font-bold text-[#033384]">FINANCIAL REPORTS</h2>
+                                <h2 className="mb-5 font-roboto-slab text-2xl font-bold text-primary-blue">FINANCIAL REPORTS</h2>
                                 <div className="flex-1 space-y-4">
                                     {financial.map((item, index) => (
                                         <TransparencyLink key={index} transparency={item} type="financial" />
                                     ))}
                                 </div>
                                 <div className="mt-8 text-center">
-                                    <a href="#" className="font-roboto-slab text-base font-bold text-[#033384] underline">
+                                    <a href="#" className="font-roboto-slab text-base font-bold text-primary-blue underline">
                                         More Reports
                                     </a>
                                 </div>
@@ -351,7 +351,7 @@ export default function HomePage() {
                 <section id="news" className="bg-[#F0F0F0] pt-10 pb-10 md:pt-15 md:pb-0">
                     <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
                         <div className="mb-10">
-                            <h2 className="font-roboto-slab text-3xl font-bold text-[#033384] sm:text-4xl md:text-5xl">NEWS ON THE GO</h2>
+                            <h2 className="font-roboto-slab text-3xl font-bold text-primary-blue sm:text-4xl md:text-5xl">NEWS ON THE GO</h2>
                             <p className="font-roboto text-sm text-gray-500">
                                 Get the latest updates and headlines from Ilocos Norte, anytime and anywhere.
                             </p>

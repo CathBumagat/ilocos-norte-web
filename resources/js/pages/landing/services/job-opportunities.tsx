@@ -6,7 +6,7 @@ import { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
-    { title: 'JobOpportunities', href: jobOpportunities().url },
+    { title: 'Job Opportunities', href: jobOpportunities().url },
 ];
 
 export default function JobOpportunities() {
