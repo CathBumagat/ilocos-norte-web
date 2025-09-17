@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BacController;
 use App\Http\Controllers\Admin\BidAndAwardController;
 use App\Models\Office;
+use Illuminate\Http\Request;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
 Route::get('/', function () {
@@ -22,8 +23,14 @@ Route::get('/mission-vision', function () {
     return Inertia::render('landing/government/mission-vision');
 })->name('landing.mission-vision');
 
-Route::get('/department-offices', function () {
-    return Inertia::render('landing/government/department-offices', ['offices' => Office::all()]);
+Route::get('/department-offices', function (Request $request) {
+    $search = $request->input('search');
+
+    $offices = Office::when($search, function ($query, $search) {
+        $query->where('name', 'like', "%{$search}%");
+    })->get();
+    
+    return Inertia::render('landing/government/department-offices', ['offices' => $offices]);
 })->name('landing.department-office');
 
 Route::get('/cities-municipalities', function () {

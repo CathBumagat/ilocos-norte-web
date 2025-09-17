@@ -3,7 +3,9 @@ import { PageLayout } from '@/layouts/page-layout';
 import { home } from '@/routes';
 import { departmentOffice } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
+import { router } from '@inertiajs/react';
 import { BadgeCheck, Globe2, Mail, MapPin, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
@@ -11,6 +13,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 interface Office {
+    id: number;
     name: string;
     location: string;
     head: string;
@@ -23,6 +26,19 @@ interface Office {
 }
 
 export default function DepartmentOffices({ offices }: { offices: Office[] }) {
+    const [searchQuery, setSearchQuery] = useState('');
+
+    useEffect(() => {
+        const handler = setTimeout(() => {
+            router.get(
+                departmentOffice().url,
+                { search: searchQuery },
+                { preserveState: true, replace: true, preserveScroll: true, only: ['offices'], showProgress: false },
+            );
+        }, 1000);
+
+        return () => clearTimeout(handler);
+    }, [searchQuery]);
     return (
         <PageLayout
             sideBarTitle="Government Links"
@@ -31,9 +47,18 @@ export default function DepartmentOffices({ offices }: { offices: Office[] }) {
             links={governmentLinks}
             heroImageUrl="/images/hero/capitol.webp"
         >
+            <div className="mb-3 flex items-center gap-2">
+                <input
+                    type="text"
+                    placeholder="Search"
+                    className="w-full rounded-md border border-gray-500 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none focus:border-[#033284] focus:ring-1 focus:ring-[#0242b3d2]"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                />
+            </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
                 {offices.map((office) => (
-                    <div className="border p-4 shadow-xs transition hover:bg-gray-50">
+                    <div className="bg-white p-4 transition hover:shadow-md" key={office.id}>
                         <div className="mb-3 flex items-center gap-2">
                             <img src={office.logo ?? '/images/logos/ilocosnorte.png'} alt="" className="size-15" />
                             <div>

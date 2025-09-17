@@ -28,7 +28,7 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
     return (
         <header
             id="header"
-            className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${isHomePage ? (scrolled ? 'bg-[#033384] shadow-xs' : 'bg-transparent') : 'bg-[#033384] shadow-xs'}`}
+            className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${isHomePage ? (scrolled ? 'bg-[#033384] shadow-xs' : 'bg-transparent') : 'border-b-4 border-b-red-700 bg-[#033384] shadow-xs'}`}
         >
             <nav aria-label="Global" className="mx-auto w-full max-w-7xl px-4 py-2 lg:px-0">
                 <div className="flex items-center justify-between">
@@ -36,8 +36,8 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                         <a href="/" className="">
                             <span className="sr-only"></span>
                             <div className="flex space-x-2">
-                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-12 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.png" className="h-12 w-auto" />
+                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-15 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas.png" className="h-15 w-auto" />
                             </div>
                         </a>
                     </div>
@@ -96,8 +96,8 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                         <a href="#" className="-m-1.5 p-1.5">
                             <span className="sr-only">Ilocos Norte</span>
                             <div className="flex space-x-2">
-                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-12 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-12 w-auto" />
+                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-15 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-15 w-auto" />
                             </div>
                         </a>
                         <button type="button" onClick={() => setMobileMenuOpen(false)} className="-m-2.5 rounded-md p-2.5 text-gray-900">
