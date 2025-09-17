@@ -27,12 +27,8 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
             <Header />
             <section className="pt-16" id="hero">
                 <div
-                    className="h-56 bg-[linear-gradient(to_left,rgba(0,92,255,0),rgba(22,55,110,1))] bg-cover bg-center md:h-64"
-                    style={
-                        heroImageUrl
-                            ? { backgroundImage: `linear-gradient(to left, rgba(0,92,255,0), rgba(22,55,110,1)), url('${heroImageUrl}')` }
-                            : {}
-                    }
+                    className="h-56 bg-[linear-gradient(rgba(0,92,255,0),rgba(22,55,110,1))] bg-cover bg-center md:h-64"
+                    style={heroImageUrl ? { backgroundImage: `linear-gradient(rgba(0,92,255,0), rgba(22,55,110,0.8)), url('${heroImageUrl}')` } : {}}
                 >
                     <div className="mx-auto flex h-full max-w-7xl flex-col items-start justify-end p-5 md:px-0 md:py-5">
                         <h2 className="font-roboto-slab text-3xl font-bold text-white drop-shadow-lg md:text-4xl">{title}</h2>
@@ -53,10 +49,11 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
                                 ))}
                             </div>
                         </div>
-                        <div className="md:col-span-5 min-h-130">{children}</div>
+                        <div className="min-h-130 md:col-span-5">{children}</div>
                     </div>
                 </div>
             </section>
+            <hr />
             <Footer />
             <CopyRight />
         </>

@@ -16,7 +16,7 @@ export default function ASLGReport() {
             title="ASLG Report"
             breadcrumbs={breadcrumbs}
             links={transparencyLinks}
-            heroImageUrl="/images/hero/capitol.webp"
+            heroImageUrl="/images/carousel/image-2.jpg"
         >
             Test
         </PageLayout>
