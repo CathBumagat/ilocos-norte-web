@@ -26,7 +26,7 @@ const groupedLinks = {
         { title: 'Governor', href: governor().url },
         { title: 'Vice Governor', href: viceGovernor().url },
         { title: 'Mission and Vision', href: missionVision().url },
-        { title: 'Departments and Offices', href: route('landing.department-offices') },
+        { title: 'Departments and Offices', href: departmentOffice().url },
         { title: 'Cities and Municipalities', href: citiesMunicipalities().url },
     ],
     services: [
