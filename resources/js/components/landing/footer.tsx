@@ -7,7 +7,7 @@ export default function Footer() {
             <div className="relative z-5 mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                     <div>
-                        <h3 className="font-roboto text-2xl font-bold text-[#033384]">CONNECT</h3>
+                        <h3 className="font-roboto text-xl font-bold text-primary-blue md:text-2xl">CONNECT</h3>
                         <p className="font-roboto text-sm text-gray-500">Follow us on social media</p>
                         <div className="mb-3 flex flex-row items-center gap-3">
                             {/* Facebook */}
@@ -42,34 +42,45 @@ export default function Footer() {
                         <p className="font-roboto text-sm/4 text-gray-500">+63 (77) 772-1212 loc 131 (077) 772 1211</p>
                     </div>
                     <div>
-                        <h3 className="mb-3 font-roboto text-2xl font-bold text-[#033384]">QUICK LINKS</h3>
-                        <div className="space-y-2.5">
-                            <Link href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                About the Governor
-                            </Link>
-                            <Link href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                Cities and Municipalities
-                            </Link>
-                            <Link href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                Scholarships
-                            </Link>
-
-                            <Link href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                Job Opportunity
-                            </Link>
-
-                            <Link href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                Downloadable Forms
-                            </Link>
-
-                            <Link href="#" className="block font-roboto text-sm text-gray-500 hover:text-gray-700">
-                                News
-                            </Link>
-                        </div>
+                        <h3 className="mb-3 font-roboto text-xl font-bold text-primary-blue md:text-2xl">QUICK LINKS</h3>
+                        <ul className="space-y-2">
+                            <li>
+                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    About the Governor
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Cities and Municipalities
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Scholarships
+                                </Link>
+                            </li>
+                            <li>
+                                {' '}
+                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Job Opportunity
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    Downloadable Forms
+                                </Link>
+                            </li>
+                            <li>
+                                {' '}
+                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                    News
+                                </Link>
+                            </li>
+                        </ul>
                     </div>
                     <div>
-                        <h3 className="mb-3 font-roboto text-2xl font-bold text-[#033384]">EMERGENCY HOTLINES</h3>
-                        <div className="space-y-2.5">
+                        <h3 className="mb-3 font-roboto text-xl font-bold text-primary-blue md:text-2xl">EMERGENCY HOTLINES</h3>
+                        <div className="space-y-2">
                             <div>
                                 <p className="font-roboto text-sm text-gray-500">Provincial Incidence Response Management</p>
                                 <p className="block font-roboto text-sm text-gray-500 hover:text-gray-700">911</p>
@@ -89,65 +100,79 @@ export default function Footer() {
                         </div>
                     </div>
                     <div>
-                        <h3 className="mb-2 font-roboto text-2xl font-bold text-[#033384]">GOVERNMENT LINKS</h3>
-                        <div className="space-y-2.5">
-                            <a
-                                href="https://www.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Official Government Portal
-                            </a>
-                            <a
-                                href="https://psa.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Philippine Statistics Authority
-                            </a>
-                            <a
-                                href="https://dfa.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Department of Foreign Affairs
-                            </a>
-                            <a
-                                href="https://doh.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Department of Health
-                            </a>
-                            <a
-                                href="https://sc.judiciary.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Supreme Court of the Philippines
-                            </a>
-                            <a
-                                href="https://www.deped.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Department of Education
-                            </a>
-                            <a
-                                href="https://pnp.gov.ph"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block font-roboto text-sm text-gray-500 hover:text-gray-700"
-                            >
-                                Philippine National Police
-                            </a>
-                        </div>
+                        <h3 className="mb-2 font-roboto text-xl font-bold text-primary-blue md:text-2xl">GOVERNMENT LINKS</h3>
+                        <ul className="space-y-2">
+                            <li>
+                                <a
+                                    href="https://www.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Official Government Portal
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://psa.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Philippine Statistics Authority
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://dfa.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Department of Foreign Affairs
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://doh.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Department of Health
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://sc.judiciary.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Supreme Court of the Philippines
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.deped.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Department of Education
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://pnp.gov.ph"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-roboto text-sm text-gray-500 hover:text-gray-700"
+                                >
+                                    Philippine National Police
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

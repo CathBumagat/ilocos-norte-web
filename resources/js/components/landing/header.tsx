@@ -13,7 +13,7 @@ import { Link } from '@inertiajs/react';
 import { ChevronDownIcon, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-export default function Header() {
+export default function Header({ isHomePage = false }: { isHomePage?: boolean }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -24,19 +24,20 @@ export default function Header() {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
     return (
         <header
             id="header"
-            className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${scrolled ? 'bg-[#033384] shadow-xs' : 'bg-transparent'}`}
+            className={`fixed inset-x-0 top-0 z-10 transition-all duration-300 ${isHomePage ? (scrolled ? 'bg-[#033384] shadow-xs' : 'bg-transparent') : 'border-b-4 border-b-red-700 bg-[#033384] shadow-xs'}`}
         >
             <nav aria-label="Global" className="mx-auto w-full max-w-7xl px-4 py-2 lg:px-0">
                 <div className="flex items-center justify-between">
                     <div className="flex lg:flex-1">
-                        <a href="#" className="">
+                        <a href="/" className="">
                             <span className="sr-only"></span>
                             <div className="flex space-x-2">
-                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-12 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-12 w-auto" />
+                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-15 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas.png" className="h-15 w-auto" />
                             </div>
                         </a>
                     </div>
@@ -56,20 +57,19 @@ export default function Header() {
                             <NavigationMenuList>
                                 {navigation.map((item) => (
                                     <NavigationMenuItem key={item.name}>
-                                 
                                         {item.children ? (
                                             <>
                                                 <NavigationMenuTrigger>{item.name}</NavigationMenuTrigger>
                                                 <NavigationMenuContent>
                                                     <ul className="grid w-[200px] gap-1">
                                                         {item.children.map((child) => (
-                                                            <li key={child.name}>
+                                                            <li key={child.title}>
                                                                 <NavigationMenuLink asChild>
                                                                     <Link
                                                                         href={child.href}
-                                                                        className="block rounded-md text-sm font-medium text-gray-800 hover:text-white hover:bg-[#033384] dark:text-white dark:hover:bg-blue-500"
+                                                                        className="block rounded-md text-sm font-medium text-gray-800 hover:bg-[#033384] hover:text-white dark:text-white dark:hover:bg-blue-500"
                                                                     >
-                                                                        {child.name}
+                                                                        {child.title}
                                                                     </Link>
                                                                 </NavigationMenuLink>
                                                             </li>
@@ -96,8 +96,8 @@ export default function Header() {
                         <a href="#" className="-m-1.5 p-1.5">
                             <span className="sr-only">Ilocos Norte</span>
                             <div className="flex space-x-2">
-                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-12 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-12 w-auto" />
+                                <img alt="" src="/images/logos/ilocosnorte.png" className="h-15 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-15 w-auto" />
                             </div>
                         </a>
                         <button type="button" onClick={() => setMobileMenuOpen(false)} className="-m-2.5 rounded-md p-2.5 text-gray-900">
@@ -121,12 +121,12 @@ export default function Header() {
                                             <DisclosurePanel className="mt-2 space-y-2">
                                                 {item.children.map((child) => (
                                                     <DisclosureButton
-                                                        key={child.name}
+                                                        key={child.title}
                                                         as="a"
                                                         href={child.href}
                                                         className="block rounded-lg py-2 pr-3 pl-6 text-sm font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5"
                                                     >
-                                                        {child.name}
+                                                        {child.title}
                                                     </DisclosureButton>
                                                 ))}
                                             </DisclosurePanel>
