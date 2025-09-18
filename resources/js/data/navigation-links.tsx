@@ -23,8 +23,8 @@ import {
 const groupedLinks = {
     government: [
         { title: 'History', href: history().url },
-        { title: 'Governor', href: governor().url },
-        { title: 'Vice Governor', href: viceGovernor().url },
+        { title: 'The Governor', href: governor().url },
+        { title: 'The Vice Governor', href: viceGovernor().url },
         { title: 'Mission and Vision', href: missionVision().url },
         { title: 'Departments and Offices', href: departmentOffice().url },
         { title: 'Cities and Municipalities', href: citiesMunicipalities().url },

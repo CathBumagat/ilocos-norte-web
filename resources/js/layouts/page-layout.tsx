@@ -28,19 +28,19 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
             <Header />
             <section className="pt-16" id="hero">
                 <div
-                    className="h-56 bg-[linear-gradient(rgba(0,92,255,0),rgba(22,55,110,1))] bg-cover bg-center md:h-64"
+                    className="h-64 bg-[linear-gradient(rgba(0,92,255,0),rgba(22,55,110,1))] bg-cover bg-center md:h-72"
                     style={heroImageUrl ? { backgroundImage: `linear-gradient(rgba(0,92,255,0), rgba(22,55,110,0.8)), url('${heroImageUrl}')` } : {}}
                 >
-                    <div className="mx-auto flex h-full max-w-7xl flex-col items-start justify-end p-5 md:px-0 md:py-5">
-                        <h2 className="font-roboto-slab text-3xl font-bold text-white drop-shadow-lg md:text-4xl">{title}</h2>
+                    <div className="mx-auto flex h-full max-w-7xl flex-col items-start justify-end p-5 md:px-0 md:py-7">
+                        <h2 className="font-roboto-slab text-4xl font-bold text-white drop-shadow-lg md:text-5xl mb-3">{title}</h2>
+                        <Breadcrumbs breadcrumbs={breadcrumbs} className='text-white' />
                     </div>
                 </div>
             </section>
-
-            <section className="bg-[#F0F0F0] p-5 md:px-0 md:py-8">
+        
+            <section className="bg-[#F2F2F2] p-5 md:px-0 md:py-7">
                 <div className="mx-auto max-w-7xl">
                     <div className="mb-5">
-                        <Breadcrumbs breadcrumbs={breadcrumbs} />
                     </div>
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-7 md:gap-10">
                         <div className="order-2 min-h-130 md:order-1 md:col-span-5">{children}</div>
@@ -60,6 +60,7 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
                     </div>
                 </div>
             </section>
+             
             <Footer />
             <CopyRight />
         </>
