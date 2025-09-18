@@ -23,21 +23,7 @@ Route::middleware([
     })->name('dashboard');
 
 
-    Route::resource('admin/bid-and-award', BidAndAwardController::class)->only([
-        'index',
-        'show',
-        'create',
-        'store',
-        'edit',
-        'update'
-    ])->names([
-        'index' => 'bid-and-award.index',
-        'show' => 'bid-and-award.show',
-        'create' => 'bid-and-award.create',
-        'store' => 'bid-and-award.store',
-        'edit' => 'bid-and-award.edit',
-        'update' => 'bid-and-award.update',
-    ]);
+    Route::resource('admin/bid-and-award', BidAndAwardController::class);
 });
 
 require __DIR__ . '/settings.php';
