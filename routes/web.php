@@ -30,17 +30,20 @@ Route::get('/department-offices', function (Request $request) {
         $query->where('name', 'like', "%{$search}%");
     })->get();
     
-    return Inertia::render('landing/government/department-offices', ['offices' => $offices]);
+    return Inertia::render('landing/government/department-offices', ['offices' => $offices, 'search' => $search]);
 })->name('landing.department-office');
 
 Route::get('/cities-municipalities', function () {
     return Inertia::render('landing/government/cities-municipalities');
 })->name('landing.cities-municipalities');
 
-Route::get('/speeches', function () {
-    return Inertia::render('landing/government/speeches');
-})->name('landing.speeches');
+Route::get('/governor', function () {
+    return Inertia::render('landing/government/governor');
+})->name('landing.governor');
 
+Route::get('/vice-governor', function () {
+    return Inertia::render('landing/government/vice-governor');
+})->name('landing.vice-governor');
 // Service Links
 Route::get('/job-opportunities', function () {
     return Inertia::render('landing/services/job-opportunities');

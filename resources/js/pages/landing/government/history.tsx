@@ -18,9 +18,9 @@ export default function () {
             links={governmentLinks}
             heroImageUrl="/images/hero/capitol.webp"
         >
-            <div id="history">
-                <h2 className="text-center font-bebas-neue text-4xl text-primary-blue dark:text-white">ILOCOS NORTE BRIEF HISTORY</h2>
-                <p className="my-8 indent-8 font-roboto-slab text-lg text-gray-700">
+            <div id="history" className="my-8">
+                <h2 className="mb-4 text-center font-bebas-neue text-4xl text-primary-blue dark:text-white">ILOCOS NORTE BRIEF HISTORY</h2>
+                <p className="mb-5 indent-8 font-roboto-slab text-lg text-gray-700">
                     Long before the coming of the Spaniards, there already existed an extensive region consisting of the present provinces of Ilocos
                     Norte, Ilocos Sur, Abra and La Union renowned for its gold mines. Merchants from Japan and China would often visit the area to
                     trade gold with beads, ceramics and silk. The inhabitants of the region, believed to be of Malay origin, called their place
