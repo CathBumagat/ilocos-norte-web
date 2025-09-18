@@ -60,7 +60,6 @@ export function PageLayout({ sideBarTitle, title, breadcrumbs, links, heroImageU
                     </div>
                 </div>
             </section>
-            <hr />
             <Footer />
             <CopyRight />
         </>
