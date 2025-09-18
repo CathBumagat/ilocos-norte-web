@@ -25,13 +25,30 @@ class BidAndAwardController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
+        $inputtedSeries = $request->input('series');
+
+        $suggestions = Bac::
+        when($inputtedSeries, function ($query, $series) {
+           
+            // dd('here');
+            $query->where('series', 'like', "%{$series}%");
+            
+        })
+        ->get();
+
+        // dd($bacs->toArray());
+
         $suppliers = BacSupplier::orderby('name')->get();
         $documentTypes = BacDocType::orderby('name')->get();
+
+
+
         return Inertia::render('admin/bid-and-award/create', [
             'Suppliers' => $suppliers,
             'DocumentTypes' => $documentTypes,
+            'suggestions' => $suggestions,
         ]);
     }
 
