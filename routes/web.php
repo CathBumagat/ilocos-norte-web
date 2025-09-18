@@ -29,7 +29,7 @@ Route::get('/department-offices', function (Request $request) {
     $offices = Office::when($search, function ($query, $search) {
         $query->where('name', 'like', "%{$search}%");
     })->get();
-    
+
     return Inertia::render('landing/government/department-offices', ['offices' => $offices, 'search' => $search]);
 })->name('landing.department-office');
 
@@ -38,11 +38,13 @@ Route::get('/cities-municipalities', function () {
 })->name('landing.cities-municipalities');
 
 Route::get('/governor', function () {
-    return Inertia::render('landing/government/governor');
+    $office = Office::where('name', 'Office of the Governor')->first();
+    return Inertia::render('landing/government/governor', ['office' => $office]);
 })->name('landing.governor');
 
 Route::get('/vice-governor', function () {
-    return Inertia::render('landing/government/vice-governor');
+    $office = Office::where('name', 'Office of the Vice Governor')->first();
+    return Inertia::render('landing/government/vice-governor', ['office' => $office]);
 })->name('landing.vice-governor');
 // Service Links
 Route::get('/job-opportunities', function () {

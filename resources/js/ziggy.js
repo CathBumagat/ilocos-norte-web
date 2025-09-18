@@ -1,0 +1,41 @@
+const Ziggy = {
+    url: 'http:\/\/localhost',
+    port: null,
+    defaults: {},
+    routes: {
+        home: { uri: '\/', methods: ['GET', 'HEAD'] },
+        'landing.history': { uri: 'history', methods: ['GET', 'HEAD'] },
+        'landing.mission-vision': { uri: 'mission-vision', methods: ['GET', 'HEAD'] },
+        'landing.department-office': { uri: 'department-offices', methods: ['GET', 'HEAD'] },
+        'landing.cities-municipalities': { uri: 'cities-municipalities', methods: ['GET', 'HEAD'] },
+        'landing.governor': { uri: 'governor', methods: ['GET', 'HEAD'] },
+        'landing.vice-governor': { uri: 'vice-governor', methods: ['GET', 'HEAD'] },
+        'landing.job-opportunities': { uri: 'job-opportunities', methods: ['GET', 'HEAD'] },
+        'landing.scholarship': { uri: 'scholarship', methods: ['GET', 'HEAD'] },
+        'landing.agri-ka-dito': { uri: 'agri-ka-dito', methods: ['GET', 'HEAD'] },
+        'landing.bac': { uri: 'bac', methods: ['GET', 'HEAD'] },
+        'landing.financial-report': { uri: 'financial-report', methods: ['GET', 'HEAD'] },
+        'landing.downloadable-forms': { uri: 'downloadable-forms', methods: ['GET', 'HEAD'] },
+        'landing.citizen-charter': { uri: 'citizen-charter', methods: ['GET', 'HEAD'] },
+        'landing.ecological-profile': { uri: 'ecological-profile', methods: ['GET', 'HEAD'] },
+        'landing.aslg-report': { uri: 'aslg-report', methods: ['GET', 'HEAD'] },
+        dashboard: { uri: 'dashboard', methods: ['GET', 'HEAD'] },
+        'bid-and-award.index': { uri: 'admin\/bid-and-award', methods: ['GET', 'HEAD'] },
+        'bid-and-award.create': { uri: 'admin\/bid-and-award\/create', methods: ['GET', 'HEAD'] },
+        'bid-and-award.store': { uri: 'admin\/bid-and-award', methods: ['POST'] },
+        'bid-and-award.show': { uri: 'admin\/bid-and-award\/{bid_and_award}', methods: ['GET', 'HEAD'], parameters: ['bid_and_award'] },
+        'bid-and-award.edit': { uri: 'admin\/bid-and-award\/{bid_and_award}\/edit', methods: ['GET', 'HEAD'], parameters: ['bid_and_award'] },
+        'bid-and-award.update': { uri: 'admin\/bid-and-award\/{bid_and_award}', methods: ['PUT', 'PATCH'], parameters: ['bid_and_award'] },
+        'profile.edit': { uri: 'settings\/profile', methods: ['GET', 'HEAD'] },
+        'profile.update': { uri: 'settings\/profile', methods: ['PATCH'] },
+        'profile.destroy': { uri: 'settings\/profile', methods: ['DELETE'] },
+        appearance: { uri: 'settings\/appearance', methods: ['GET', 'HEAD'] },
+        login: { uri: 'login', methods: ['GET', 'HEAD'] },
+        logout: { uri: 'logout', methods: ['POST'] },
+        'storage.local': { uri: 'storage\/{path}', methods: ['GET', 'HEAD'], wheres: { path: '.*' }, parameters: ['path'] },
+    },
+};
+if (typeof window !== 'undefined' && typeof window.Ziggy !== 'undefined') {
+    Object.assign(Ziggy.routes, window.Ziggy.routes);
+}
+export { Ziggy };

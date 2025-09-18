@@ -17,7 +17,7 @@ function NavigationMenu({
         <NavigationMenuPrimitive.Root
             data-slot="navigation-menu"
             data-viewport={viewport}
-            className={cn('group/navigation-menu relative flex max-w-max flex-1 items-center justify-center ', className)}
+            className={cn('group/navigation-menu relative flex max-w-max flex-1 items-center justify-center font-roboto-slab', className)}
             {...props}
         >
             {children}
@@ -41,7 +41,7 @@ function NavigationMenuItem({ className, ...props }: React.ComponentProps<typeof
 }
 
 const navigationMenuTriggerStyle = cva(
-    'group inline-flex h-9 w-max items-center justify-center px-3 py-2  font-medium text-sm font-roboto-slab uppercase cursor-pointer text-white disabled:pointer-events-none disabled:opacity-50  focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1',
+    'group inline-flex h-9 w-max items-center justify-center px-3 py-2  font-medium text-sm  uppercase cursor-pointer text-white disabled:pointer-events-none disabled:opacity-50  focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1',
 );
 
 function NavigationMenuTrigger({ className, children, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
