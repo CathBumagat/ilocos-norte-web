@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,18 @@ import type { BidAndAward, DocumentType, Supplier } from '@/types/bid-and-award'
 import { Form, Head, router, usePage } from '@inertiajs/react';
 import { toast } from 'sonner';
 import { index, create, store } from '@/actions/App/Http/Controllers/Admin/BidAndAwardController';
+import { store as storeSupplier } from '@/actions/App/Http/Controllers/Admin/BacSupplierController';
+
+import {
+    Dialog,
+    DialogContent,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+    DialogClose,
+} from "@/components/ui/dialog";
+import { stringify } from 'querystring';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Bids and Awards', href: index.url() },
@@ -34,6 +46,17 @@ export default function BidAndAward({ Suppliers, DocumentTypes }: { Suppliers: S
     // refs for ignoring stale responses & click-outside
     const suggestionBoxRef = useRef<HTMLDivElement | null>(null);
     const ignoreResponseRef = useRef(false);
+
+    // dialog state
+    const [open, setOpen] = useState(false);
+    const [supplierName, setSupplierName] = useState("");
+    const [supplierAddress, setSupplierAddress] = useState("");
+    const [supplierEmail, setSupplierEmail] = useState("");
+    const [supplierErrors, setSupplierErrors] = useState<{
+        name?: string;
+        address?: string;
+        email?: string;
+    }>({});
 
     // when a bac is selected, populate controlled fields
     useEffect(() => {
@@ -116,6 +139,43 @@ export default function BidAndAward({ Suppliers, DocumentTypes }: { Suppliers: S
         setSeriesQuery(bac.series);
         setSuggestions([]);
         ignoreResponseRef.current = false;
+    }
+
+    //dialog: save new supplier
+    function handleSaveNewSupplier(e: React.FormEvent) {
+        // Logic to save the new supplier goes here
+        e.preventDefault();
+        setSupplierErrors({}); // Clear previous errors
+
+        // console.log('Saving new supplier:', { supplierName, supplierAddress, supplierEmail });
+        router.post(storeSupplier.url(), {
+            name: supplierName,
+            address: supplierAddress,
+            email: supplierEmail
+        }, {
+            preserveScroll: true,
+            onSuccess: (page: any) => {
+                toast.success('Supplier added successfully');
+                setSupplierName("");
+                setSupplierAddress("");
+                setSupplierEmail("");
+                setOpen(false);
+
+                // ✅ auto-select new supplier
+                const newSupplierId = page.props.flash.newSupplierId;
+                if (newSupplierId) {
+                    setSupplierId(String(newSupplierId)); // set value in your <Select>
+                }
+
+                // Optionally, you can refresh the supplier list or add the new supplier to the existing list
+                // For simplicity, we'll just close the dialog here
+                router.reload({ only: ['Suppliers'] });
+            },
+            onError: (errors: { name?: string; address?: string; email?: string; }) => {
+                // `errors` is just a flat object of field -> messages
+                setSupplierErrors(errors);
+            },
+        });
     }
 
     return (
@@ -202,7 +262,7 @@ export default function BidAndAward({ Suppliers, DocumentTypes }: { Suppliers: S
                             </div>
 
                             {/* SUPPLIER (locked when a suggestion is selected) */}
-                            <div>
+                            <div className="flex w-full ">
                                 <Select
                                     name="bac_supplier_id"
                                     value={supplierId}
@@ -210,9 +270,9 @@ export default function BidAndAward({ Suppliers, DocumentTypes }: { Suppliers: S
                                         if (selectedBac) setSelectedBac(null);
                                         setSupplierId(val);
                                     }}
-                                    disabled={!!selectedBac}
+
                                 >
-                                    <SelectTrigger className="input h-12">
+                                    <SelectTrigger className="h-12 flex-1 rounded-l-md rounded-r-none border border-r-0">
                                         <SelectValue placeholder="Select a supplier" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -223,7 +283,75 @@ export default function BidAndAward({ Suppliers, DocumentTypes }: { Suppliers: S
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {/* Button merged on the right */}
+                                <Dialog open={open} onOpenChange={setOpen}>
+                                    <DialogTrigger asChild>
+                                        <Button
+                                            className="rounded-r-md rounded-l-none border border-l-0 h-12 font-size-lg"
+                                            variant="default"
+                                        >
+                                            +
+                                        </Button>
+                                    </DialogTrigger>
+                                    <DialogContent>
+                                        <DialogHeader>
+                                            <DialogTitle>Add New Supplier</DialogTitle>
+                                        </DialogHeader>
+                                        <div>
+                                            <Input
+                                                placeholder="Company Name"
+                                                value={supplierName}
+                                                onChange={(e) => setSupplierName(e.target.value)}
+                                                className={supplierErrors.name ? "border-red-500 focus-visible:ring-red-500" : ""}
+                                            />
+                                            {supplierErrors.name && (
+                                                <div className="text-sm font-medium text-red-400">{supplierErrors.name}</div>
+                                            )}
+                                        </div>
+                                        <div>
+                                            <Input
+                                                placeholder="Office Address"
+                                                value={supplierAddress}
+                                                onChange={(e) => setSupplierAddress(e.target.value)}
+                                                className={supplierErrors.name ? "border-red-500 focus-visible:ring-red-500" : ""}
+                                            />
+                                            {supplierErrors.address && (
+                                                <div className="text-sm font-medium text-red-400">{supplierErrors.address}</div>
+                                            )}
+                                        </div>
+
+                                        <div>
+                                            <Input
+                                                // type='email'
+                                                placeholder="Email Address"
+                                                value={supplierEmail}
+                                                onChange={(e) => setSupplierEmail(e.target.value)}
+                                                className={supplierErrors.name ? "border-red-500 focus-visible:ring-red-500" : ""}
+                                            />
+                                            {supplierErrors.email && (
+                                                <div className="text-sm font-medium text-red-400">{supplierErrors.email}</div>
+                                            )}
+                                        </div>
+                                        <DialogFooter>
+                                            <Button
+                                                variant="outline"
+                                                onClick={() => setOpen(false)}
+                                            // disabled={processing}
+                                            >
+                                                Cancel
+                                            </Button>
+                                            <Button
+                                                onClick={handleSaveNewSupplier}
+                                            >
+                                                Save
+                                            </Button>
+                                        </DialogFooter>
+                                    </DialogContent>
+                                </Dialog>
                                 {errors.bac_supplier_id && <div className="text-sm font-medium text-red-400">{errors.bac_supplier_id}</div>}
+
+
+
                             </div>
                         </CardContent>
 

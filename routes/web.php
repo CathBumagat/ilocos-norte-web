@@ -2,7 +2,7 @@
 
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BacController;
+use App\Http\Controllers\Admin\BacSupplierController;
 use App\Http\Controllers\Admin\BidAndAwardController;
 use App\Models\Office;
 use Illuminate\Http\Request;
@@ -86,6 +86,7 @@ Route::middleware([
 
 
     Route::resource('admin/bid-and-award', BidAndAwardController::class);
+    Route::resource('admin/bac-suppliers', BacSupplierController::class);
 });
 
 require __DIR__ . '/settings.php';

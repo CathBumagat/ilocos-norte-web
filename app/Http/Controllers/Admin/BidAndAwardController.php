@@ -43,8 +43,6 @@ class BidAndAwardController extends Controller
         $suppliers = BacSupplier::orderby('name')->get();
         $documentTypes = BacDocType::orderby('name')->get();
 
-
-
         return Inertia::render('admin/bid-and-award/create', [
             'Suppliers' => $suppliers,
             'DocumentTypes' => $documentTypes,
