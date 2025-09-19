@@ -29,17 +29,37 @@ Route::get('/department-offices', function (Request $request) {
     $offices = Office::when($search, function ($query, $search) {
         $query->where('name', 'like', "%{$search}%");
     })->get();
-    
-    return Inertia::render('landing/government/department-offices', ['offices' => $offices]);
+
+    return Inertia::render('landing/government/department-offices', ['offices' => $offices, 'search' => $search]);
 })->name('landing.department-office');
 
 Route::get('/cities-municipalities', function () {
     return Inertia::render('landing/government/cities-municipalities');
 })->name('landing.cities-municipalities');
 
-Route::get('/speeches', function () {
-    return Inertia::render('landing/government/speeches');
-})->name('landing.speeches');
+Route::get('/governor', function () {
+    $office = Office::where('name', 'Office of the Governor')->first();
+    return Inertia::render('landing/government/governor', ['office' => $office]);
+})->name('landing.governor');
+
+Route::get('/vice-governor', function () {
+    $office = Office::where('name', 'Office of the Vice Governor')->first();
+    return Inertia::render('landing/government/vice-governor', ['office' => $office]);
+})->name('landing.vice-governor');
+
+Route::get('/sp-members', function () {
+    return Inertia::render('landing/government/sp-members');
+})->name('landing.sp-members');
+
+Route::get('/sp-members/{member}', function () {
+    $member = [
+        'name' => 'Joefrey Saguid',
+        'slug' => 'joefrey-saguid',
+        'position' => 'District II Board Member',
+        'office' => 'SP Member',
+    ];
+    return Inertia::render('landing/government/sp-members-page', ['member' => $member]);
+})->name('landing.sp-members-page');
 
 // Service Links
 Route::get('/job-opportunities', function () {

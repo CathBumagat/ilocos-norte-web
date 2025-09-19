@@ -18,8 +18,11 @@ export default function ButtonLinks({
             preserveScroll
             href={href}
             className={clsx(
-                'block w-full px-5 py-3 font-roboto-slab text-base font-medium transition-colors',
+                'block w-full font-roboto-slab font-medium transition-colors',
                 'bg-[#2A5196] text-white hover:bg-[#18335c]',
+                'px-3 py-2 text-sm',
+                'sm:px-4 sm:py-2.5 sm:text-base',
+                'md:px-4.5 md:py-2.5 md:text-lg',
                 isActive && 'border-l-4 border-gray-400 bg-[#18335c]',
             )}
         >

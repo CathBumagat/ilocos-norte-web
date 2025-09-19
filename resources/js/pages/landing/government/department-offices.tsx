@@ -3,6 +3,7 @@ import { PageLayout } from '@/layouts/page-layout';
 import { home } from '@/routes';
 import { departmentOffice } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
+import { Office } from '@/types/office';
 import { router } from '@inertiajs/react';
 import { BadgeCheck, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -12,33 +13,29 @@ const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Department and Offices', href: departmentOffice().url },
 ];
 
-interface Office {
-    id: number;
-    name: string;
-    location: string;
-    head: string;
-    email: string;
-    phone: string;
-    is_featured: boolean;
-    social_media: string;
-    website: string;
-    logo?: string;
-}
-
-export default function DepartmentOffices({ offices }: { offices: Office[] }) {
-    const [searchQuery, setSearchQuery] = useState('');
+export default function DepartmentOffices({ offices, search }: { offices: Office[]; search?: string }) {
+    const [searchQuery, setSearchQuery] = useState(search || '');
 
     useEffect(() => {
         const handler = setTimeout(() => {
-            router.get(
-                departmentOffice().url,
-                { search: searchQuery },
-                { preserveState: true, replace: true, preserveScroll: true, only: ['offices'], showProgress: false },
-            );
-        }, 1000);
+            const params = searchQuery.trim() ? { search: searchQuery } : {};
+
+            router.get(departmentOffice().url, params, {
+                preserveState: true,
+                replace: true,
+                preserveScroll: true,
+                only: ['offices'],
+                showProgress: false,
+            });
+        }, 500);
 
         return () => clearTimeout(handler);
     }, [searchQuery]);
+
+    useEffect(() => {
+        setSearchQuery(search || '');
+    }, [search]);
+
     return (
         <PageLayout
             sideBarTitle="Government Links"

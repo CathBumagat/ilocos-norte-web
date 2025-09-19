@@ -46,7 +46,7 @@ export default function HomePage() {
                             <div className="flex flex-wrap justify-center gap-x-2 md:gap-x-2 lg:gap-x-3">
                                 {municipalities.map((municipality, index) => (
                                     <span key={index} className="text-lg sm:text-base md:text-lg lg:text-xl">
-                                        {municipality}
+                                        {municipality.name}
                                     </span>
                                 ))}
                             </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
                                     />
 
                                     <img
-                                        src="/images/governor/cecilia-araneta-marcos.png"
+                                        src="/images/officials/governor/cecilia-araneta-marcos.png"
                                         alt="Cecilia Araneta Marcos"
                                         className="relative z-5 size-80 object-cover md:size-150"
                                     />

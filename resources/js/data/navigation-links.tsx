@@ -9,21 +9,27 @@ import {
     downloadableForms,
     ecologicalProfile,
     financialReport,
+    governor,
     history,
     jobOpportunities,
     missionVision,
     scholarship,
-    speeches,
+    spMembers,
+    viceGovernor,
 } from '@/routes/landing';
+
+
 
 // Define grouped links in one place
 const groupedLinks = {
     government: [
         { title: 'History', href: history().url },
+        { title: 'The Governor', href: governor().url },
+        { title: 'The Vice Governor', href: viceGovernor().url },
+        { title: 'SP Members', href: spMembers().url },
         { title: 'Mission and Vision', href: missionVision().url },
         { title: 'Departments and Offices', href: departmentOffice().url },
         { title: 'Cities and Municipalities', href: citiesMunicipalities().url },
-        { title: 'Speeches', href: speeches().url },
     ],
     services: [
         { title: 'Scholarship', href: scholarship().url },
