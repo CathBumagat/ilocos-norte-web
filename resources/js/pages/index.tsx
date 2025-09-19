@@ -206,7 +206,7 @@ export default function HomePage() {
                                     />
 
                                     <img
-                                        src="/images/officials/cecilia-araneta-marcos.png"
+                                        src="/images/officials/governor/cecilia-araneta-marcos.png"
                                         alt="Cecilia Araneta Marcos"
                                         className="relative z-5 size-80 object-cover md:size-150"
                                     />

@@ -46,6 +46,21 @@ Route::get('/vice-governor', function () {
     $office = Office::where('name', 'Office of the Vice Governor')->first();
     return Inertia::render('landing/government/vice-governor', ['office' => $office]);
 })->name('landing.vice-governor');
+
+Route::get('/sp-members', function () {
+    return Inertia::render('landing/government/sp-members');
+})->name('landing.sp-members');
+
+Route::get('/sp-members/{member}', function () {
+    $member = [
+        'name' => 'Joefrey Saguid',
+        'slug' => 'joefrey-saguid',
+        'position' => 'District II Board Member',
+        'office' => 'SP Member',
+    ];
+    return Inertia::render('landing/government/sp-members-page', ['member' => $member]);
+})->name('landing.sp-members-page');
+
 // Service Links
 Route::get('/job-opportunities', function () {
     return Inertia::render('landing/services/job-opportunities');

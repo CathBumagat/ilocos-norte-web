@@ -41,7 +41,7 @@ function NavigationMenuItem({ className, ...props }: React.ComponentProps<typeof
 }
 
 const navigationMenuTriggerStyle = cva(
-    'group inline-flex h-9 w-max items-center justify-center px-3 py-2  font-medium text-sm  uppercase cursor-pointer text-white disabled:pointer-events-none disabled:opacity-50  focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1',
+    'group inline-flex h-9 w-max items-center justify-center px-3 py-2  font-medium text-xs  uppercase cursor-pointer text-white disabled:pointer-events-none disabled:opacity-50  focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1',
 );
 
 function NavigationMenuTrigger({ className, children, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
@@ -90,7 +90,7 @@ function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof
         <NavigationMenuPrimitive.Link
             data-slot="navigation-menu-link"
             className={cn(
-                "flex cursor-pointer flex-col gap-1 rounded-sm p-2 text-sm uppercase transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+                "flex cursor-pointer flex-col gap-1 rounded-sm p-2 text-xs uppercase transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
                 className,
             )}
             {...props}

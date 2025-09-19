@@ -22,7 +22,7 @@ export default function ButtonLinks({
                 'bg-[#2A5196] text-white hover:bg-[#18335c]',
                 'px-3 py-2 text-sm',
                 'sm:px-4 sm:py-2.5 sm:text-base',
-                'md:px-5 md:py-3 md:text-lg',
+                'md:px-4.5 md:py-2.5 md:text-lg',
                 isActive && 'border-l-4 border-gray-400 bg-[#18335c]',
             )}
         >
