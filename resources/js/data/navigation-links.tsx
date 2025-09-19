@@ -14,6 +14,7 @@ import {
     jobOpportunities,
     missionVision,
     scholarship,
+    spMembers,
     viceGovernor,
 } from '@/routes/landing';
 
@@ -25,6 +26,7 @@ const groupedLinks = {
         { title: 'History', href: history().url },
         { title: 'The Governor', href: governor().url },
         { title: 'The Vice Governor', href: viceGovernor().url },
+        { title: 'SP Members', href: spMembers().url },
         { title: 'Mission and Vision', href: missionVision().url },
         { title: 'Departments and Offices', href: departmentOffice().url },
         { title: 'Cities and Municipalities', href: citiesMunicipalities().url },

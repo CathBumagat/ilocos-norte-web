@@ -20,7 +20,7 @@ export default function DepartmentOffices({ offices, search }: { offices: Office
         const handler = setTimeout(() => {
             const params = searchQuery.trim() ? { search: searchQuery } : {};
 
-            router.get(route('landing.department-office'), params, {
+            router.get(departmentOffice().url, params, {
                 preserveState: true,
                 replace: true,
                 preserveScroll: true,

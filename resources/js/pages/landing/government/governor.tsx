@@ -23,13 +23,20 @@ export default function ({ office }: { office: Office }) {
         >
             <Heading title={office.head} />
             <HeadingSmall title="Governor" />
-            <div className="mb-5 grid grid-cols-1 place-items-center gap-5 md:grid-cols-2">
-                <img
-                    src="/images/officials/governor.jpg"
-                    alt="Hon. Cecilia Araneta Marcos"
-                    className="relative size-100 rounded-4xl object-cover drop-shadow-lg md:size-120"
-                />
-                <div>
+            <div className="mb-5 grid grid-cols-1 place-items-center gap-5 md:grid-cols-5">
+                <div className="relative col-span-2 h-90 w-full overflow-hidden rounded-2xl bg-white drop-shadow-2xl">
+                    {/* Background image */}
+                    <img
+                        src="/images/officials/governor/cecilia-araneta-marcos-with-bg.jpg"
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+
+                    {/* Text content */}
+                    <div className="absolute bottom-0 left-0 h-10 w-full bg-[linear-gradient(to_top,rgba(3,51,132,0.8),rgba(3,51,132,0.8)),url('/images/misc/abele.jpg')] bg-cover bg-center py-2 text-center"></div>
+                </div>
+
+                <div className="col-span-3">
                     <p className="mb-5 font-roboto text-lg text-gray-800">
                         Hon. Cecilia Araneta Marcos is the Governor of the Province of Ilocos Norte. Lorem ipsum dolor sit amet consectetur,
                         adipisicing elit. Ad libero, officia sed consectetur necessitatibus quas earum dolor saepe omnis explicabo enim minus id,
