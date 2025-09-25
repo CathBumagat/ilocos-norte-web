@@ -1,9 +1,8 @@
 import { transparencyLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { aslgReport } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
-
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'ASLG Report', href: aslgReport().url },
@@ -11,7 +10,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function ASLGReport() {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Transparency Links"
             title="ASLG Report"
             breadcrumbs={breadcrumbs}
@@ -19,6 +18,6 @@ export default function ASLGReport() {
             heroImageUrl="/images/carousel/image-2.jpg"
         >
             Test
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

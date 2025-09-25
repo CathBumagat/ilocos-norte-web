@@ -1,7 +1,7 @@
 import Heading from '@/components/landing/heading';
 import Section from '@/components/landing/section';
 import { governmentLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { spMembers } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
@@ -21,7 +21,7 @@ export default function ({ member }: { member: Member }) {
     ];
 
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Government Links"
             title="SP Members"
             breadcrumbs={breadcrumbs}
@@ -107,6 +107,6 @@ export default function ({ member }: { member: Member }) {
                     </div>
                 </div>
             </div>
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

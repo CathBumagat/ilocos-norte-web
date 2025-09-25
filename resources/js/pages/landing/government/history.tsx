@@ -1,5 +1,5 @@
 import { governmentLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { history } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
@@ -11,7 +11,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function () {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Government Links"
             title="History"
             breadcrumbs={breadcrumbs}
@@ -66,6 +66,6 @@ export default function () {
                     Laoag City, which was then the biggest center of population, was made the capital of Ilocos Norte.”
                 </p>
             </div>
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

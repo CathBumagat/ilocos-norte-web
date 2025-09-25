@@ -1,9 +1,8 @@
 import { servicesLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { agriKaDito } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
-
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'Agri Ka Dito', href: agriKaDito().url },
@@ -11,7 +10,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function AgriKaDito() {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Services Links"
             title="Agri Ka Dito"
             breadcrumbs={breadcrumbs}
@@ -19,6 +18,6 @@ export default function AgriKaDito() {
             heroImageUrl="/images/hero/capitol.webp"
         >
             Test
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

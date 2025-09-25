@@ -37,7 +37,7 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                             <span className="sr-only"></span>
                             <div className="flex space-x-2">
                                 <img alt="" src="/images/logos/ilocosnorte.png" className="h-15 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.png" className="h-15 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas-light.png" className="h-15 w-auto" />
                             </div>
                         </a>
                     </div>
@@ -97,7 +97,7 @@ export default function Header({ isHomePage = false }: { isHomePage?: boolean })
                             <span className="sr-only">Ilocos Norte</span>
                             <div className="flex space-x-2">
                                 <img alt="" src="/images/logos/ilocosnorte.png" className="h-15 w-auto" />
-                                <img alt="" src="/images/logos/bagong-pilipinas.webp" className="h-15 w-auto" />
+                                <img alt="" src="/images/logos/bagong-pilipinas-dark.png" className="h-15 w-auto" />
                             </div>
                         </a>
                         <button type="button" onClick={() => setMobileMenuOpen(false)} className="-m-2.5 rounded-md p-2.5 text-gray-900">

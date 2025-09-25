@@ -1,9 +1,8 @@
 import { transparencyLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { ecologicalProfile } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
-
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'Ecological Profile', href: ecologicalProfile().url },
@@ -11,7 +10,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function EcologicalProfile() {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Transparency Links"
             title="Ecological Profile"
             breadcrumbs={breadcrumbs}
@@ -19,6 +18,6 @@ export default function EcologicalProfile() {
             heroImageUrl="/images/hero/capitol.webp"
         >
             Test
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

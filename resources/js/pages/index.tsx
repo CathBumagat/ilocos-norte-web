@@ -224,7 +224,7 @@ export default function HomePage() {
                         </div>
                     </div>
                 </section>
-                <section
+                {/* <section
                     id="about"
                     className="bg-[linear-gradient(rgba(255,255,255,0.9),rgba(255,255,255,0.9)),url('/images/misc/abele.jpg')] bg-cover bg-center bg-no-repeat"
                 >
@@ -237,7 +237,7 @@ export default function HomePage() {
                             <Button title="CITIES AND MUNICIPALITIES" link="/cities-municipalities" />
                         </div>
                     </div>
-                </section>
+                </section> */}
                 <section id="transparency" className="bg-[#F0F0F0] pt-10 pb-10 md:pt-15 md:pb-0">
                     <div className="mx-auto w-full max-w-7xl px-5 pb-5 lg:px-0 lg:pb-10">
                         <div className="mb-10 flex items-center gap-x-2">
@@ -357,12 +357,13 @@ export default function HomePage() {
                             </p>
                         </div>
                         <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-5">
-                            {news.map((item, index) => (
+                            {news.slice(0, 5).map((item, index) => (
                                 <CardNews news={item} key={index} />
                             ))}
                         </div>
+
                         <div className="py-15 text-center">
-                            <Button title="VIEW MORE" link="#" />
+                            <Button title="VIEW MORE" link="/news" />
                         </div>
                     </div>
                 </section>
