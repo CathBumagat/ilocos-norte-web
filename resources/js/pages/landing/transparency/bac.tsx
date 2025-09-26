@@ -1,10 +1,9 @@
 import { transparencyLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { bac } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/react';
-
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'Bid and Awards', href: bac().url },
@@ -14,7 +13,7 @@ export default function Bac() {
     return (
         <>
             <Head title="Bid and Awards" />
-            <PageLayout
+            <PageLayoutLink
                 sideBarTitle="Transparency Links"
                 title="Bids and Awards"
                 breadcrumbs={breadcrumbs}
@@ -73,7 +72,7 @@ export default function Bac() {
                 cumque quisquam necessitatibus nemo aut saepe iste impedit totam aliquam amet sequi iusto eum pariatur nisi id! Vero hic dolor nihil
                 cum sequi. In tenetur ad architecto et. Inventore quibusdam at eos fugiat nobis suscipit laborum soluta cumque expedita ut assumenda
                 reiciendis minima recusandae, fugit tempora fuga.
-            </PageLayout>
+            </PageLayoutLink>
         </>
     );
 }

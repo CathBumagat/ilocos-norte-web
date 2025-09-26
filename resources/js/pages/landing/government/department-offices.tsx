@@ -1,5 +1,5 @@
 import { governmentLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { departmentOffice } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
@@ -7,7 +7,6 @@ import { Office } from '@/types/office';
 import { router } from '@inertiajs/react';
 import { BadgeCheck, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
-
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'Department and Offices', href: departmentOffice().url },
@@ -37,7 +36,7 @@ export default function DepartmentOffices({ offices, search }: { offices: Office
     }, [search]);
 
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Government Links"
             title="Department and Offices"
             breadcrumbs={breadcrumbs}
@@ -88,6 +87,6 @@ export default function DepartmentOffices({ offices, search }: { offices: Office
                     </div>
                 ))}
             </div>
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

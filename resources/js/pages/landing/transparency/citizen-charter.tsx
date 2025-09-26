@@ -1,9 +1,8 @@
 import { transparencyLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { citizenCharter } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
-
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'Citizen Charter', href: citizenCharter().url },
@@ -11,7 +10,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function CitizenCharter() {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Transparency Links"
             title="Citizen Charter"
             breadcrumbs={breadcrumbs}
@@ -19,6 +18,6 @@ export default function CitizenCharter() {
             heroImageUrl="/images/hero/capitol.webp"
         >
             Test
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

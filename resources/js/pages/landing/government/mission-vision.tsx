@@ -1,6 +1,6 @@
 import HeadingSmall from '@/components/landing/heading-small';
 import { governmentLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { missionVision } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
@@ -19,8 +19,7 @@ const missionItems: MissionVisionItem[] = [
         ilocano: 'Narimat nga arapaap, intay’ amin maragpat!',
         english: 'A brighter future, we can all achieve!',
     },
-]
-
+];
 const visionItems: MissionVisionItem[] = [
     {
         ilocano: 'Sapasap a salun-at',
@@ -46,7 +45,7 @@ const visionItems: MissionVisionItem[] = [
 
 export default function () {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Government Links"
             title="Mission and Vision"
             breadcrumbs={breadcrumbs}
@@ -71,6 +70,6 @@ export default function () {
                     </div>
                 ))}
             </div>
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

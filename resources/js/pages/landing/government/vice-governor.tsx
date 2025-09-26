@@ -1,27 +1,26 @@
 import Heading from '@/components/landing/heading';
 import HeadingSmall from '@/components/landing/heading-small';
 import { governmentLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { viceGovernor } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
-import { Office } from '@/types/office';
-
+import { Official } from '@/types/officials';
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'Vice Governor', href: viceGovernor().url },
 ];
 
-export default function ({ office }: { office: Office }) {
+export default function ({ official }: { official: Official }) {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Government Links"
             title="Vice Governor"
             breadcrumbs={breadcrumbs}
             links={governmentLinks}
             heroImageUrl="/images/hero/capitol.webp"
         >
-            <Heading title={office.head} />
+            <Heading title={official.name} />
             <HeadingSmall title="Vice Governor" />
             <div className="mb-5 grid grid-cols-1 place-items-center gap-5 md:grid-cols-5">
                 <div className="relative col-span-2 h-90 w-full overflow-hidden rounded-2xl bg-white drop-shadow-2xl">
@@ -49,12 +48,12 @@ export default function ({ office }: { office: Office }) {
                     </p>
                 </div>
             </div>
-            <div id="office">
-                <h3 className="mb-2 font-roboto-slab text-2xl font-semibold text-light-blue dark:text-white">{office.name}</h3>
-                <p className="font-roboto text-lg text-gray-800">{office.location}</p>
-                <p className="font-roboto text-lg text-gray-800">{office.email || 'No Email'}</p>
-                <p className="font-roboto text-lg text-gray-800">{office.phone || 'No Phone'}</p>
+            <div id="official">
+                <h3 className="mb-2 font-roboto-slab text-2xl font-semibold text-light-blue dark:text-white">{official.name}</h3>
+                <p className="font-roboto text-lg text-gray-800">{official.location}</p>
+                <p className="font-roboto text-lg text-gray-800">{official.email || 'No Email'}</p>
+                <p className="font-roboto text-lg text-gray-800">{official.phone || 'No Phone'}</p>
             </div>
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

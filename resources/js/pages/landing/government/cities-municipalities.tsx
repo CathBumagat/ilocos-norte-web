@@ -1,7 +1,7 @@
 import Heading from '@/components/landing/heading';
 import { municipalities } from '@/data/municipalities';
 import { governmentLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { citiesMunicipalities } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
@@ -12,7 +12,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function () {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Government Links"
             title="City and Municipalities"
             breadcrumbs={breadcrumbs}
@@ -57,6 +57,6 @@ export default function () {
                         ))}
                 </div>
             </div>
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

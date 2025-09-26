@@ -1,8 +1,7 @@
 import { transparencyLinks } from '@/data/navigation-links';
-import { PageLayout } from '@/layouts/page-layout';
+import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { financialReport } from '@/routes/landing';
-
 import { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -12,7 +11,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function FinancialReport() {
     return (
-        <PageLayout
+        <PageLayoutLink
             sideBarTitle="Transparency Links"
             title="Financial Reports"
             breadcrumbs={breadcrumbs}
@@ -20,6 +19,6 @@ export default function FinancialReport() {
             heroImageUrl="/images/hero/capitol.webp"
         >
             Test
-        </PageLayout>
+        </PageLayoutLink>
     );
 }

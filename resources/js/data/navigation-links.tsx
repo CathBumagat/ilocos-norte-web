@@ -13,12 +13,11 @@ import {
     history,
     jobOpportunities,
     missionVision,
+    news,
     scholarship,
     spMembers,
     viceGovernor,
 } from '@/routes/landing';
-
-
 
 // Define grouped links in one place
 const groupedLinks = {
@@ -52,7 +51,7 @@ export const navigation = [
     { name: 'Government', children: groupedLinks.government },
     { name: 'Services', children: groupedLinks.services },
     { name: 'Transparency', children: groupedLinks.transparency },
-    { name: 'News', href: '#' },
+    { name: 'News', href: news().url },
     { name: 'Contact', href: '#' },
 ];
 
