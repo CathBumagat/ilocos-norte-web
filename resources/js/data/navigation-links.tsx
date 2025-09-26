@@ -19,8 +19,6 @@ import {
     viceGovernor,
 } from '@/routes/landing';
 
-
-
 // Define grouped links in one place
 const groupedLinks = {
     government: [

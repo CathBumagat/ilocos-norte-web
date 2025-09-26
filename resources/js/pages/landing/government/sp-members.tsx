@@ -4,14 +4,14 @@ import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { spMembers, spMembersPage } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
-import { Officials } from '@/types/officials';
+import { Official } from '@/types/officials';
 import { Link } from '@inertiajs/react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Home', href: home().url },
     { title: 'SP Members', href: spMembers().url },
 ];
-export default function ({ officials }: { officials: Officials }) {
+export default function ({ officials }: { officials: Official[] }) {
     return (
         <PageLayoutLink
             sideBarTitle="Government Links"

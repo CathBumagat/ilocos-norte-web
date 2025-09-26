@@ -22,7 +22,7 @@ import { news } from '@/data/news';
 import { services } from '@/data/services';
 import { bids, financial } from '@/data/transparency';
 
-export default function HomePage() {
+export default function HomePage({articles}: any) {
     return (
         <>
             <Header isHomePage />
@@ -357,7 +357,7 @@ export default function HomePage() {
                             </p>
                         </div>
                         <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-5">
-                            {news.slice(0, 5).map((item, index) => (
+                            {articles.map((item, index) => (
                                 <CardNews news={item} key={index} />
                             ))}
                         </div>

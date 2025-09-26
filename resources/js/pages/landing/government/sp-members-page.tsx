@@ -5,19 +5,13 @@ import { PageLayoutLink } from '@/layouts/page-layout-links';
 import { home } from '@/routes';
 import { spMembers } from '@/routes/landing';
 import { BreadcrumbItem } from '@/types';
+import { Official } from '@/types/officials';
 
-interface Member {
-    name: string;
-    slug: string;
-    position: string;
-    office: string;
-}
-
-export default function ({ member }: { member: Member }) {
+export default function ({ official }: { official: Official }) {
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Home', href: home().url },
         { title: 'SP Members', href: spMembers().url },
-        { title: member.name, href: spMembers().url },
+        { title: official.name, href: '#' },
     ];
 
     return (
@@ -40,7 +34,7 @@ export default function ({ member }: { member: Member }) {
                     </div>
 
                     <div className="">
-                        <Heading title={member.name} />
+                        <Heading title={official.name} />
                         <p className="text-gray-600">Provincial Board Member, District II (Solsona & Marcos)</p>
                         <p className="text-gray-600">
                             <span className="font-semibold">Term:</span> 2025–2028

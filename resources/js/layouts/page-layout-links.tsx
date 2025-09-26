@@ -13,7 +13,7 @@ export function PageLayoutLink({ sideBarTitle, title, breadcrumbs, links, heroIm
             <Header />
             <section className="pt-16" id="hero">
                 <div
-                    className="h-48 bg-[linear-gradient(rgba(0,92,255,0),rgba(22,55,110,1))] bg-cover bg-center md:h-56"
+                    className="h-56 bg-[linear-gradient(rgba(0,92,255,0),rgba(22,55,110,1))] bg-cover bg-center md:h-96"
                     style={heroImageUrl ? { backgroundImage: `linear-gradient(rgba(0,92,255,0), rgba(22,55,110,0.8)), url('${heroImageUrl}')` } : {}}
                 >
                     <div className="mx-auto flex h-full max-w-7xl flex-col items-start justify-end p-5 md:px-0 md:py-7">

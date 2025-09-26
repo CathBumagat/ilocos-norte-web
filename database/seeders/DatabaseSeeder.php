@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             OfficeSeeder::class,
             BacDocTypeSeeder::class,
             OfficialSeeder::class,
+            ArticleSeeder::class
         ]);
     }
 }

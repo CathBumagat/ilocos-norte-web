@@ -4,6 +4,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BacSupplierController;
 use App\Http\Controllers\Admin\BidAndAwardController;
+use App\Models\Article;
 use App\Models\Office;
 use App\Models\Official;
 use Illuminate\Http\Request;
@@ -11,7 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
 Route::get('/', function () {
-    return Inertia::render('index');
+    $articles = Article::latest()->limit(5)->get();
+    return Inertia::render('index', ['articles' => $articles]);
 })->name('home');
 
 
@@ -54,8 +56,8 @@ Route::get('/sp-members', function () {
 })->name('landing.sp-members');
 
 Route::get('/sp-members/{slug}', function (string $slug) {
-    $member = Official::where('slug', $slug)->first();
-    return Inertia::render('landing/government/sp-members-page', ['member' => $member]);
+    $official = Official::where('slug', $slug)->first();
+    return Inertia::render('landing/government/sp-members-page', ['official' => $official]);
 })->name('landing.sp-members-page');
 
 // Service Links
@@ -94,11 +96,14 @@ Route::get('/aslg-report', function () {
 
 // News Links
 Route::get('/news', function () {
-    return Inertia::render('landing/news/news');
+    $articles = Article::published()->latest()->paginate(12);
+    return Inertia::render('landing/news/news', ['articles' => $articles]);
 })->name('landing.news');
-Route::get('/news/{slug}', function () {
-    return Inertia::render('landing/news/news-page');
-});
+Route::get('/news/{slug}', function (string $slug) {
+    $article = Article::published()->where('slug', $slug)->first();
+    return Inertia::render('landing/news/news-page', ['article' => $article]);
+})->name('landing.news-page');
+
 Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,
