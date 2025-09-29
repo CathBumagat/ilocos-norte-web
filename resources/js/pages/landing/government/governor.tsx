@@ -18,7 +18,7 @@ export default function ({ official }: { official: Official }) {
             title="Governor"
             breadcrumbs={breadcrumbs}
             links={governmentLinks}
-            heroImageUrl="/images/hero/capitol.webp"
+            heroImageUrl="/images/hero/governor.jpg"
         >
             <Heading title={official.name || ''} />
             <HeadingSmall title="Governor" />

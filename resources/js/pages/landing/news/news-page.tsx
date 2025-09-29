@@ -12,7 +12,7 @@ export default function NewsPage({ article }: { article: News }) {
     ];
 
     return (
-        <PageLayoutPlain title={article.title} breadcrumbs={breadcrumbs} heroImageUrl="/images/hero/capitol.webp">
+        <PageLayoutPlain title={article.title} breadcrumbs={breadcrumbs} heroImageUrl="/images/hero/news.webp">
             Test
         </PageLayoutPlain>
     );

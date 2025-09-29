@@ -12,7 +12,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 export default function News({ articles }: { articles: NewsPagination }) {
     return (
-        <PageLayoutPlain title="News" breadcrumbs={breadcrumbs} heroImageUrl="/images/hero/capitol.webp">
+        <PageLayoutPlain title="News" breadcrumbs={breadcrumbs} heroImageUrl="/images/hero/news.webp">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-7 md:gap-10">
                 <div className="order-2 min-h-130 md:order-1 md:col-span-5">
                     {' '}
