@@ -18,11 +18,11 @@ import CopyRight from '@/components/landing/copyright';
 import Footer from '@/components/landing/footer';
 import { TransparencyLink } from '@/components/landing/transparency-link';
 import { municipalities } from '@/data/municipalities';
-import { news } from '@/data/news';
 import { services } from '@/data/services';
 import { bids, financial } from '@/data/transparency';
+import { News } from '@/types/news';
 
-export default function HomePage({articles}: any) {
+export default function HomePage({ articles }: { articles: News }) {
     return (
         <>
             <Header isHomePage />
@@ -358,7 +358,7 @@ export default function HomePage({articles}: any) {
                         </div>
                         <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-5">
                             {articles.map((item, index) => (
-                                <CardNews news={item} key={index} />
+                                <CardNews articles={item} key={index} />
                             ))}
                         </div>
 

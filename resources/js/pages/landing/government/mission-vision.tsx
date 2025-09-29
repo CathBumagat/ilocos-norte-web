@@ -50,7 +50,7 @@ export default function () {
             title="Mission and Vision"
             breadcrumbs={breadcrumbs}
             links={governmentLinks}
-            heroImageUrl="/images/hero/capitol.webp"
+            heroImageUrl="/images/hero/capitol_left.jpg"
         >
             <div id="mission" className="mt-8 text-center">
                 <HeadingSmall title="Mission" className="text-center" />

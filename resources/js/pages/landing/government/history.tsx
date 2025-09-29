@@ -16,7 +16,7 @@ export default function () {
             title="History"
             breadcrumbs={breadcrumbs}
             links={governmentLinks}
-            heroImageUrl="/images/hero/capitol.webp"
+            heroImageUrl="/images/hero/history.jpg"
         >
             <div id="history" className="my-8">
                 <h2 className="mb-4 text-center font-bebas-neue text-4xl text-primary-blue dark:text-white">ILOCOS NORTE BRIEF HISTORY</h2>
