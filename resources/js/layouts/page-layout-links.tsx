@@ -27,11 +27,9 @@ export function PageLayoutLink({ sideBarTitle, title, breadcrumbs, links, heroIm
                 <div className="mx-auto max-w-7xl">
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-7 md:gap-10">
                         <div className="order-2 min-h-130 md:order-1 md:col-span-5">{children}</div>
-                        <div className="order-1 md:order-2 md:col-span-2">
+                        <div className="order-1 hidden md:order-2 md:col-span-2 lg:block">
                             <div className="rounded-t-2xl bg-light-blue">
-                                <h3 className="py-3 text-center font-bebas-neue text-3xl leading-none  tracking-wide text-white">
-                                    {sideBarTitle}
-                                </h3>
+                                <h3 className="py-3 text-center font-bebas-neue text-3xl leading-none tracking-wide text-white">{sideBarTitle}</h3>
                             </div>
                             <div className="rounded-b-2xl bg-white px-7 py-5">
                                 <div className="space-y-1.5">

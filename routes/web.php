@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BacSupplierController;
 use App\Http\Controllers\Admin\BidAndAwardController;
 use App\Models\Article;
 use App\Models\Office;
+use App\Models\OfficeService;
 use App\Models\Official;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -61,17 +62,96 @@ Route::get('/sp-members/{slug}', function (string $slug) {
 })->name('landing.sp-members-page');
 
 // Service Links
-Route::get('/job-opportunities', function () {
-    return Inertia::render('landing/services/job-opportunities');
+Route::get('/job-opportunities', function (Request $request) {
+    $search = $request->input('search');
+
+    $services = OfficeService::where(function ($query) {
+        $query->where('title', 'LIKE', '%Job%')
+            ->orWhere('description', 'LIKE', '%Job%');
+    })
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            });
+        })
+        ->get();
+    return Inertia::render('landing/services/job-opportunities', ['services' => $services, 'search' => $search]);
 })->name('landing.job-opportunities');
 
-Route::get('/scholarship', function () {
-    return Inertia::render('landing/services/scholarship');
+Route::get('/scholarship', function (Request $request) {
+    $search = $request->input('search');
+
+    $services = OfficeService::where(function ($query) {
+        $query->where('title', 'LIKE', '%Scholarship%')
+            ->orWhere('description', 'LIKE', '%Scholarships%');
+    })
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            });
+        })
+        ->get();
+
+    return Inertia::render('landing/services/scholarship', ['services' => $services, 'search' => $search]);
 })->name('landing.scholarship');
 
-Route::get('/agri-ka-dito', function () {
-    return Inertia::render('landing/services/agri-ka-dito');
+Route::get('/agri-ka-dito', function (Request $request) {
+    $search = $request->input('search');
+
+    $services = OfficeService::where(function ($query) {
+        $query->where('title', 'LIKE', '%Agrika%')
+            ->orWhere('description', 'LIKE', '%Agrika%');
+    })
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            });
+        })
+        ->get();
+    return Inertia::render('landing/services/agri-ka-dito', ['services' => $services, 'search' => $search]);
 })->name('landing.agri-ka-dito');
+
+Route::get('/medical-services', function (Request $request) {
+    $search = $request->input('search');
+
+    $services = OfficeService::where(function ($query) {
+        $query->where('title', 'LIKE', '%Medical%')
+            ->orWhere('description', 'LIKE', '%Medical%');
+    })
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            });
+        })
+        ->get();
+    return Inertia::render('landing/services/medical-services', ['services' => $services, 'search' => $search]);
+})->name('landing.medical-services');
+
+Route::get('/all-services', function (Request $request) {
+    $search = $request->input('search');
+
+    $services = OfficeService::query()
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(12)
+        ->withQueryString();
+
+    return Inertia::render('landing/services/all-services', [
+        'services' => $services,
+        'search'   => $search,
+    ]);
+})->name('landing.all-services');
+
+
 
 
 // Transparency Links
