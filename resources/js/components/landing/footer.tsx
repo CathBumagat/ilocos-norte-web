@@ -1,5 +1,5 @@
+import { citiesMunicipalities, downloadableForms, governor, jobOpportunities, news, scholarship } from '@/routes/landing';
 import { Link } from '@inertiajs/react';
-
 export default function Footer() {
     return (
         <footer className="relative bg-white py-10 md:py-15">
@@ -45,34 +45,34 @@ export default function Footer() {
                         <h3 className="mb-3 font-roboto text-xl font-bold text-primary-blue md:text-2xl">QUICK LINKS</h3>
                         <ul className="space-y-2">
                             <li>
-                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                <Link href={governor().url} className="font-roboto text-sm text-gray-500 hover:text-gray-700">
                                     About the Governor
                                 </Link>
                             </li>
                             <li>
-                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                <Link href={citiesMunicipalities().url} className="font-roboto text-sm text-gray-500 hover:text-gray-700">
                                     Cities and Municipalities
                                 </Link>
                             </li>
                             <li>
-                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                <Link href={scholarship().url} className="font-roboto text-sm text-gray-500 hover:text-gray-700">
                                     Scholarships
                                 </Link>
                             </li>
                             <li>
                                 {' '}
-                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                <Link href={jobOpportunities().url} className="font-roboto text-sm text-gray-500 hover:text-gray-700">
                                     Job Opportunity
                                 </Link>
                             </li>
                             <li>
-                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                <Link href={downloadableForms().url} className="font-roboto text-sm text-gray-500 hover:text-gray-700">
                                     Downloadable Forms
                                 </Link>
                             </li>
                             <li>
                                 {' '}
-                                <Link href="#" className="font-roboto text-sm text-gray-500 hover:text-gray-700">
+                                <Link href={news().url} className="font-roboto text-sm text-gray-500 hover:text-gray-700">
                                     News
                                 </Link>
                             </li>

@@ -1,44 +1,34 @@
+import { agriKaDito, allServices, jobOpportunities, medicalServices, scholarship } from '@/routes/landing';
+
 export const services = [
     {
         name: 'Scholarship',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
+        href: scholarship().url,
+        imageSrc: '/images/hero/scholarship.jpg',
         description: 'Supporting Ilocano students through financial assistance for their education.',
     },
     {
         name: 'Job Opportunity',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
+        href: jobOpportunities().url,
+        imageSrc: '/images/hero/job-opportunities.jpg',
         description: 'Connecting Ilocanos to career opportunities and employment support.',
     },
     {
         name: 'Agri ka Dito',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
+        href: agriKaDito().url,
+        imageSrc: '/images/hero/agri-ka-dito.jpg',
         description: 'Strengthening agriculture to sustain communities.',
     },
     {
         name: 'Medical Services',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
+        href: medicalServices().url,
+        imageSrc: '/images/hero/medical.jpg',
         description: 'Ensuring quality medical programs and services for every Ilocano.',
     },
     {
-        name: 'Economic Development',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Promoting economic growth and development for Ilocano communities.',
-    },
-    {
-        name: 'Culture and Arts',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Preserving and promoting Ilocano culture and arts for generations to come.',
-    },
-    {
-        name: 'Social Services',
-        href: '#',
-        imageSrc: 'https://picsum.photos/200/300',
-        description: 'Providing essential social services and support for Ilocano communities.',
+        name: 'All Services',
+        href: allServices().url,
+        imageSrc: '/images/hero/capitol_left.jpg',
+        description: 'Explore all the services that Province of Ilocos Norte offers.',
     },
 ];

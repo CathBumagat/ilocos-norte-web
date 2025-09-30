@@ -61,10 +61,10 @@ export default function HomePage({ articles }: { articles: News }) {
                             Ilocos Norte offers accessible services that empower people and strengthen communities.
                         </p>
                     </div>
-                    <div className="lg:-ml-30">
+                    <div className="mx-auto w-full max-w-7xl">
                         <Swiper
                             spaceBetween={20}
-                            slidesPerView={4.5}
+                            slidesPerView={4}
                             loop={true}
                             breakpoints={{
                                 320: {

@@ -13,7 +13,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function DepartmentOffices({ offices, search }: { offices: Office[]; search?: string }) {
-    const [searchQuery, setSearchQuery] = useState(search || '');
+    const [searchQuery, setSearchQuery] = useState<string>(search || '');
 
     useEffect(() => {
         const handler = setTimeout(() => {

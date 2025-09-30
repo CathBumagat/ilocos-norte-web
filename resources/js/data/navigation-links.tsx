@@ -1,6 +1,7 @@
 import { home } from '@/routes';
 import {
     agriKaDito,
+    allServices,
     aslgReport,
     bac,
     citiesMunicipalities,
@@ -12,6 +13,7 @@ import {
     governor,
     history,
     jobOpportunities,
+    medicalServices,
     missionVision,
     news,
     scholarship,
@@ -34,6 +36,8 @@ const groupedLinks = {
         { title: 'Scholarship', href: scholarship().url },
         { title: 'Job Opportunities', href: jobOpportunities().url },
         { title: 'Agri Ka Dito', href: agriKaDito().url },
+        { title: 'Medical', href: medicalServices().url },
+        { title: 'All Services', href: allServices().url },
     ],
     transparency: [
         { title: 'Bids and Awards', href: bac().url },
