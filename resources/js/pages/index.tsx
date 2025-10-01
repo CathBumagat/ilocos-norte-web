@@ -1,4 +1,4 @@
-import { Gavel, Speech, SquareUserRound } from 'lucide-react';
+import { Book, Gavel, Speech, SquareUserRound } from 'lucide-react';
 
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -20,9 +20,10 @@ import { TransparencyLink } from '@/components/landing/transparency-link';
 import { municipalities } from '@/data/municipalities';
 import { services } from '@/data/services';
 import { bids, financial } from '@/data/transparency';
+import { bac, executiveOrder, financialReport, governor, missionVision } from '@/routes/landing';
 import { News } from '@/types/news';
 
-export default function HomePage({ articles }: { articles: News }) {
+export default function HomePage({ articles }: { articles: News[] }) {
     return (
         <>
             <Header isHomePage />
@@ -172,14 +173,14 @@ export default function HomePage({ articles }: { articles: News }) {
                                     PROVINCIAL GOVERNMENT
                                 </h2>
                                 <div className="space-y-2 md:space-y-3">
-                                    <ButtonCard title="GOVERNOR" link="/governor">
+                                    <ButtonCard title="GOVERNOR" link={governor().url}>
                                         <SquareUserRound />
                                     </ButtonCard>
-                                    <ButtonCard title="EXECUTIVE ORDERS" link="/governor">
+                                    <ButtonCard title="EXECUTIVE ORDERS" link={executiveOrder().url}>
                                         <Gavel />
                                     </ButtonCard>
-                                    <ButtonCard title="SPEECHES" link="/speech">
-                                        <Speech />
+                                    <ButtonCard title="MISSION AND VISION" link={missionVision().url}>
+                                        <Book />
                                     </ButtonCard>
                                 </div>
 
@@ -258,7 +259,7 @@ export default function HomePage({ articles }: { articles: News }) {
                                     ))}
                                 </div>
                                 <div className="mt-8 text-center">
-                                    <a href="#" className="font-roboto-slab text-base font-bold text-primary-blue underline">
+                                    <a href={bac().url} className="font-roboto-slab text-base font-bold text-primary-blue underline">
                                         More Bids and Awards
                                     </a>
                                 </div>
@@ -271,15 +272,13 @@ export default function HomePage({ articles }: { articles: News }) {
                                     ))}
                                 </div>
                                 <div className="mt-8 text-center">
-                                    <a href="#" className="font-roboto-slab text-base font-bold text-primary-blue underline">
+                                    <a href={financialReport().url} className="font-roboto-slab text-base font-bold text-primary-blue underline">
                                         More Reports
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <div className="py-15 text-center">
-                            <Button title="EXPLORE ALL" link="#" />
-                        </div>
+                    
                     </div>
                 </section>
                 <section id="about" className="bg-[#033384] py-10 md:py-3.5">

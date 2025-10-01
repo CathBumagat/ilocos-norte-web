@@ -9,6 +9,7 @@ import {
     departmentOffice,
     downloadableForms,
     ecologicalProfile,
+    executiveOrder,
     financialReport,
     governor,
     history,
@@ -16,6 +17,8 @@ import {
     medicalServices,
     missionVision,
     news,
+    ordinance,
+    resolution,
     scholarship,
     spMembers,
     viceGovernor,
@@ -31,6 +34,11 @@ const groupedLinks = {
         { title: 'Mission and Vision', href: missionVision().url },
         { title: 'Departments and Offices', href: departmentOffice().url },
         { title: 'Cities and Municipalities', href: citiesMunicipalities().url },
+    ],
+    legislative: [
+        { title: 'Executive Orders', href: executiveOrder().url },
+        { title: 'Ordinances', href: ordinance().url },
+        { title: 'Resolutions', href: resolution().url },
     ],
     services: [
         { title: 'Scholarship', href: scholarship().url },
@@ -53,6 +61,7 @@ const groupedLinks = {
 export const navigation = [
     { name: 'Home', href: home().url },
     { name: 'Government', children: groupedLinks.government },
+    { name: 'Legislative', children: groupedLinks.legislative },
     { name: 'Services', children: groupedLinks.services },
     { name: 'Transparency', children: groupedLinks.transparency },
     { name: 'News', href: news().url },
@@ -63,3 +72,4 @@ export const navigation = [
 export const governmentLinks = groupedLinks.government;
 export const servicesLinks = groupedLinks.services;
 export const transparencyLinks = groupedLinks.transparency;
+export const legislativeLinks = groupedLinks.legislative;
