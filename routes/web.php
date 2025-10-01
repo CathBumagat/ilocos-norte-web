@@ -5,9 +5,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BacSupplierController;
 use App\Http\Controllers\Admin\BidAndAwardController;
 use App\Models\Article;
+use App\Models\BacsTemp;
+use App\Models\ExecutiveOrder;
+use App\Models\FinancialReport;
 use App\Models\Office;
 use App\Models\OfficeService;
 use App\Models\Official;
+use App\Models\Ordinance;
+use App\Models\Resolution;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
@@ -142,7 +147,7 @@ Route::get('/all-services', function (Request $request) {
             });
         })
         ->latest()
-        ->paginate(12)
+        ->paginate(20)
         ->withQueryString();
 
     return Inertia::render('landing/services/all-services', [
@@ -155,11 +160,31 @@ Route::get('/all-services', function (Request $request) {
 
 
 // Transparency Links
-Route::get('/bac', function () {
-    return Inertia::render('landing/transparency/bac');
+Route::get('/bac', function (Request $request) {
+    $search = $request->input('search');
+
+    $bacs = BacsTemp::query()
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('supplier', 'LIKE', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(20)
+        ->withQueryString();
+
+    return Inertia::render('landing/transparency/bac', [
+        'bacs' => $bacs,
+        'search'   => $search,
+    ]);
 })->name('landing.bac');
 Route::get('/financial-report', function () {
-    return Inertia::render('landing/transparency/financial-report');
+    $financialReport = FinancialReport::orderByDesc('title')->get();
+    return Inertia::render('landing/transparency/financial-report', [
+        'financialReport' => $financialReport,
+
+    ]);
 })->name('landing.financial-report');
 Route::get('/downloadable-forms', function () {
     return Inertia::render('landing/transparency/downloadable-forms');
@@ -184,6 +209,66 @@ Route::get('/news/{slug}', function (string $slug) {
     return Inertia::render('landing/news/news-page', ['article' => $article]);
 })->name('landing.news-page');
 
+// Legislative Links
+// Executive Orders
+Route::get('/executive-orders', function (Request $request) {
+    $search = $request->input('search');
+
+    $executiveOrders = ExecutiveOrder::query()
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('eonum', 'LIKE', "%{$search}%")
+                    ->orWhere('title', 'LIKE', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(20)
+        ->withQueryString();
+
+    return Inertia::render('landing/legislative/executive-order', [
+        'executiveOrders' => $executiveOrders,
+        'search' => $search,
+    ]);
+})->name('landing.executive-order');
+
+Route::get('/ordinances', function (Request $request) {
+    $search = $request->input('search');
+
+    $ordinances = Ordinance::query()
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('ordno', 'LIKE', "%{$search}%")
+                    ->orWhere('title', 'LIKE', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(20)
+        ->withQueryString();
+
+    return Inertia::render('landing/legislative/ordinance', [
+        'ordinances' => $ordinances,
+        'search'   => $search,
+    ]);
+})->name('landing.ordinance');
+Route::get('/resolutions', function (Request $request) {
+    $search = $request->input('search');
+
+    $resolutions = Resolution::query()
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('resno', 'LIKE', "%{$search}%")
+                    ->orWhere('title', 'LIKE', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(20)
+        ->withQueryString();
+
+    return Inertia::render('landing/legislative/resolution', [
+        'resolutions' => $resolutions,
+        'search'   => $search,
+    ]);
+})->name('landing.resolution');
 Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,

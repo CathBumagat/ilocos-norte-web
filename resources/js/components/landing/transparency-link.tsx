@@ -9,9 +9,9 @@ type Transparency = {
 export const TransparencyLink = ({ transparency, type = 'bid' }: { transparency: Transparency; type?: 'bid' | 'financial' }) => {
     return (
         <div>
-            <Link href={`/${type}/${transparency.id}`} className="block font-roboto-slab text-sm/5 font-bold text-primary-blue hover:underline">
+            <p className="block font-roboto-slab text-sm/5 font-bold text-primary-blue hover:underline">
                 {transparency.title}
-            </Link>
+            </p>
             <p className="font-roboto-slab text-xs/5 font-bold text-gray-700">{transparency.date}</p>
         </div>
     );
